@@ -207,7 +207,7 @@
     var vendorId = uid();
     var seed = {
       meta: { version: 1, vendorId: vendorId, deviceId: uid(), timezone: 'Asia/Kolkata' },
-      vendor: { id: vendorId, name: 'Ketan Patel', businessName: 'Patel Dudh Seva', mobile: '+91 98250 12345', address: 'Sphere, Gujarat', upiId: 'patel@upi', language: 'en', footer: 'Thank you for your trust.' },
+      vendor: { id: vendorId, name: 'Ketan Patel', businessName: 'Patel Dudh Seva', mobile: '+91 9427149323', address: 'Sphere, Gujarat', upiId: 'patel@upi', language: 'en', footer: 'Thank you for your trust.' },
       settings: { theme: 'light', rounding: 'nearest_rupee', showUpiQr: true, offlineSimulated: false },
       customers: [], rateCards: [], pauses: [], deliveryEntries: [], bills: [], payments: [], adjustments: [], outbox: [], conflicts: [], auditLogs: [], lastSyncAt: null, cursor: 0
     };
@@ -217,7 +217,7 @@
     names.forEach(function (name, i) {
       var c = {
         id: uid(), vendorId: vendorId, name: name, nameHi: (NAME_I18N[name]||{}).hi, nameGu: (NAME_I18N[name]||{}).gu,
-        mobile: '+91 98' + String(250 + i) + ' ' + String(10000 + i * 1111),
+        mobile: i % 2 === 0 ? '+91 9714741372' : '+91 9427149323',
         address: ['Gandhi Nagar', 'Nehru Nagar', 'Old City', 'Sector 4', 'Station Road', 'Vidyanagar'][i],
         defaultQty: qtys[i], rounding: 'inherit', showUpiQr: true,
         routeOrder: i + 1, isArchived: false, version: 1,
@@ -1154,11 +1154,10 @@
   function shareWhatsApp(id) {
     var b = billById(id); if (!b) return;
     var c = customerById(b.customerId);
-    var text = statementText(b);
     var num = whatsappNumber(c && c.mobile);
-    var url = num ? ('https://wa.me/' + num + '?text=' + encodeURIComponent(text)) : ('https://wa.me/?text=' + encodeURIComponent(text));
-    if (!num) toast(t('msg.noMobile'), 'warn');
-    window.open(url, '_blank');
+    if (!num) { toast(t('msg.noMobile'), 'warn'); return; }
+    // Open the chat only — no prefilled text. Attach the bill PDF from Print / save as PDF.
+    window.open('https://wa.me/' + num, '_blank');
   }
 
   function openOutstandingSheet() {

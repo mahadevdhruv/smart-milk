@@ -11,10 +11,12 @@
 
 > On first launch the branded welcome screen stays up so you can pick a language — **English**, **हिंदी**, or **ગુજરાતી**. Tap **Get started** to enter. On later launches it advances by itself after a moment.
 
+> **Demo contact numbers:** the sample vendor and customers use two test numbers only — **9427149323** and **9714741372** — so trying the share flow cannot message a real customer.
+
 ## Languages (EN / हिंदी / ગુજરાતી)
 - Change language on the welcome screen or in **Settings → Language**; the whole app, tab bar and status chips switch immediately.
 - Customer names have optional Hindi/Gujarati spellings. Add or edit them in the customer form; the preview chips show what each language will display. A dashed chip means it falls back to the English name.
-- Bills and WhatsApp statements are generated in the selected language.
+- Bills and the shared PDF are generated in the selected language.
 
 ## What to test (offline)
 The app is offline-first: everything is saved on the phone in SQLite, so no network is needed.
@@ -26,8 +28,8 @@ The app is offline-first: everything is saved on the phone in SQLite, so no netw
 5. **Monthly calendar** – tap days to toggle delivered/skipped; check the status dots.
 6. **Generate a bill** for the month, then **Finalise** it.
 7. **After finalising**, edit a delivery in that month – the day keeps its locked value and a localized message appears ("Bill is locked. Adjustment added to next bill."). Generate next month's bill to see the adjustment.
-8. **Share statement** – should open the Android share sheet with the bill text (WhatsApp, etc.).
-9. **WhatsApp** – on a bill, tap **Send on WhatsApp**; it should open WhatsApp to the customer's number with the full statement in the chosen language. If the customer has no mobile, an inline message appears instead.
+8. **Share bill as PDF** – on a bill, tap **Share bill as PDF**. The Android share sheet should open with a generated PDF and **no text message**. Check the PDF preview: business name, customer, month, line items, totals and UPI ID.
+9. **WhatsApp** – choose WhatsApp in the share sheet, then pick the contact. WhatsApp must open with the PDF attached and no prefilled message. The demo numbers above are safe test targets.
 10. **UPI** – if a UPI ID is set in Settings, "Open UPI payment link" should open a UPI app with the amount pre-filled.
 11. **Settings** – export data to JSON, then import it back; counts and bills must be unchanged.
 12. **Language** – switch between English, Hindi and Gujarati in Settings and confirm names, months, statuses and bill text all follow.
@@ -49,4 +51,4 @@ Send: what you did → what you expected → what happened → screenshot. Inclu
 - No login/accounts; single vendor.
 - Sync is manual (button), last-write-wins.
 - Corrections after a bill is finalised appear on the **next** month’s bill.
-- PDF statement and QR image are not included yet (text share + UPI link only).
+- The bill is shared as a PDF through the Android share sheet (WhatsApp, email, Drive, etc.). The UPI payment link opens the payment app; a QR image is not embedded in the PDF yet.

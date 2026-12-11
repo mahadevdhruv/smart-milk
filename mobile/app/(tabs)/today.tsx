@@ -59,25 +59,23 @@ export default function TodayScreen() {
         <Summary label={tr('today.litres')} value={litres(litresTotal)} tint={c.primary} bg={c.surfaceLowest} c={c} />
       </View>
       {rows.map(({ cust, st, draftQty }: any) => (
-        <View key={cust.id} style={[styles.card, { backgroundColor: c.surfaceLowest, borderColor: c.outlineVariant }]}> 
-          <View style={{ flex: 1, gap: 6 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <Text style={{ color: c.onBackground, fontSize: 16, fontWeight: '700', flex: 1 }}>{displayName(cust, lang)}</Text>
-              <StatusChip status={(st.status as any) || 'pending'} />
-            </View>
-            <Text style={{ color: c.outline, fontSize: 12 }}>{tr('today.default')} {litres(cust.defaultQty)} · {tr('today.todayQty')} {litres(st.qty || cust.defaultQty)}</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
-              <RoundBtn label="-" onPress={() => setQty(cust.id, draftQty, -0.25)} bg={c.surfaceContainer} fg={c.onBackground} />
-              <Text style={{ color: c.onBackground, fontWeight: '700', minWidth: 52, textAlign: 'center' }}>{litres(draftQty)}</Text>
-              <RoundBtn label="+" onPress={() => setQty(cust.id, draftQty, 0.25)} bg={c.surfaceContainer} fg={c.onBackground} />
-              <Pressable onPress={() => addExtra(cust)} style={{ marginLeft: 'auto', minHeight: 48, paddingHorizontal: 12, justifyContent: 'center' }}>
-                <Text style={{ color: c.extra, fontWeight: '700' }}>{tr('today.extra')}</Text>
-              </Pressable>
-            </View>
+        <View key={cust.id} style={[styles.card, { backgroundColor: c.surfaceLowest, borderColor: c.outlineVariant }]}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <Text numberOfLines={2} style={{ color: c.onBackground, fontSize: 16, fontWeight: '700', flex: 1 }}>{displayName(cust, lang)}</Text>
+            <StatusChip status={(st.status as any) || 'pending'} />
           </View>
-          <View style={{ gap: 8, marginLeft: 8 }}>
-            <Btn label={tr('today.delivered')} onPress={() => mark(cust, 'delivered')} bg={c.deliveredContainer} fg={c.delivered} />
-            <Btn label={tr('today.skip')} onPress={() => mark(cust, 'skipped')} bg={c.skippedContainer} fg={c.skipped} />
+          <Text style={{ color: c.outline, fontSize: 12 }}>{tr('today.default')} {litres(cust.defaultQty)} · {tr('today.todayQty')} {litres(st.qty || cust.defaultQty)}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2 }}>
+            <RoundBtn label="-" onPress={() => setQty(cust.id, draftQty, -0.25)} bg={c.surfaceContainer} fg={c.onBackground} />
+            <Text style={{ color: c.onBackground, fontWeight: '700', minWidth: 52, textAlign: 'center' }}>{litres(draftQty)}</Text>
+            <RoundBtn label="+" onPress={() => setQty(cust.id, draftQty, 0.25)} bg={c.surfaceContainer} fg={c.onBackground} />
+            <Pressable onPress={() => addExtra(cust)} style={{ marginLeft: 'auto', minHeight: 48, paddingHorizontal: 8, justifyContent: 'center', flexShrink: 1 }}>
+              <Text numberOfLines={1} style={{ color: c.extra, fontWeight: '700' }}>{tr('today.extra')}</Text>
+            </Pressable>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 2 }}>
+            <Btn label={tr('today.delivered')} onPress={() => mark(cust, 'delivered')} bg={c.deliveredContainer} fg={c.delivered} style={{ flex: 1 }} />
+            <Btn label={tr('today.skip')} onPress={() => mark(cust, 'skipped')} bg={c.skippedContainer} fg={c.skipped} style={{ flex: 1 }} />
           </View>
         </View>
       ))}
@@ -89,14 +87,14 @@ export default function TodayScreen() {
 function Summary({ label, value, tint, bg, c }: { label: string; value: string; tint: string; bg: string; c: any }) {
   return <View style={{ flex: 1, padding: 14, borderRadius: 16, backgroundColor: bg, gap: 4 }}><Text style={{ color: c.outline, fontSize: 12 }}>{label}</Text><Text style={{ color: tint, fontSize: 22, fontWeight: '700' }}>{value}</Text></View>;
 }
-function Btn({ label, onPress, bg, fg }: any) {
-  return <Pressable onPress={onPress} style={({pressed}) => [{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, backgroundColor: bg, alignItems:'center', justifyContent:'center', opacity: pressed?0.85:1 }]}><Text style={{ color: fg, fontWeight:'700' }}>{label}</Text></Pressable>;
+function Btn({ label, onPress, bg, fg, style }: any) {
+  return <Pressable onPress={onPress} style={({pressed}) => [{ minHeight: 48, paddingHorizontal: 12, borderRadius: 999, backgroundColor: bg, alignItems:'center', justifyContent:'center', opacity: pressed?0.85:1 }, style]}><Text numberOfLines={1} style={{ color: fg, fontWeight:'700', fontSize: 14 }}>{label}</Text></Pressable>;
 }
 function RoundBtn({ label, onPress, bg, fg }: any) {
   return <Pressable onPress={onPress} style={({pressed}) => [{ width: 44, height: 44, borderRadius: 22, backgroundColor: bg, alignItems:'center', justifyContent:'center', opacity: pressed?0.85:1 }]}><Text style={{ color: fg, fontWeight:'800', fontSize: 18 }}>{label}</Text></Pressable>;
 }
 const styles = StyleSheet.create({
   summaryRow: { flexDirection: 'row', gap: 10 },
-  card: { flexDirection: 'row', padding: 14, borderRadius: 18, borderWidth: 1, gap: 8, alignItems:'center' },
+  card: { padding: 14, borderRadius: 18, borderWidth: 1, gap: 8 },
   navBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

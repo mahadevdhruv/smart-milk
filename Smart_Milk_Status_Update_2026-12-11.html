@@ -101,7 +101,7 @@
 </ul>
 <hr />
 <h2 id="1-bottom-line">1. Bottom line</h2>
-<p>The product is <strong>usable and testable today</strong> as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and send a fully formatted bill on WhatsApp in <strong>English, Hindi or Gujarati</strong> — all without a network connection.</p>
+<p>The product is <strong>usable and testable today</strong> as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and share a fully formatted PDF bill on WhatsApp in <strong>English, Hindi or Gujarati</strong> - all without a network connection.</p>
 <p>The server side is <strong>built but not production-ready</strong>. The Go API runs, the business logic is implemented and tested, and the Android app can already push and pull changes from it. However, the API currently stores data in memory (it resets on restart), has no login/authentication, and does not yet separate one vendor's data from another. Those three items — <strong>PostgreSQL persistence, authentication, and vendor scoping</strong> — are the gate between "working demo" and "pilot with real customer data".</p>
 <table>
 <thead>
@@ -133,9 +133,9 @@
 <td>Draft → finalise lock → adjustments</td>
 </tr>
 <tr>
-<td>WhatsApp bill sharing (EN/HI/GU)</td>
+<td>PDF bill sharing (EN/HI/GU)</td>
 <td><strong>Done</strong></td>
-<td>Opens the correct chat with a full statement</td>
+<td>Shares a PDF via the Android share sheet; WhatsApp, email or Drive</td>
 </tr>
 <tr>
 <td>Local storage and offline outbox</td>
@@ -185,8 +185,8 @@
 - Bill detail shows total quantity, amount due, previous balance, adjustments, payments received in the period, rounding and final payable amount.
 - <strong>Finalise</strong> locks a bill. Later corrections to a finalised month are posted as adjustments to the next bill rather than silently rewriting history.
 - <strong>Payments</strong> can be recorded for a customer (amount, cash mode, optional reference) and immediately reduce the outstanding balance.
-- <strong>Statement sharing</strong> builds a complete bill message — business name, customer name, period, quantity, all amounts, UPI ID and a UPI payment link — and opens WhatsApp addressed to the customer's number.
-- Statement sharing follows the selected language: the same bill is sent in <strong>English, Hindi or Gujarati</strong>, including the customer's name in that script.</p>
+- <strong>Bill sharing</strong> renders a complete PDF statement — business name, customer name, period, every delivery line, all amounts, UPI ID and a UPI payment link — and opens the Android share sheet so the vendor can send it through WhatsApp, email or Drive.
+- Bill sharing follows the selected language: the same PDF is generated in <strong>English, Hindi or Gujarati</strong>, including the customer's name in that script. The PDF is shared as a file with no text message.</p>
 <p><strong>Language and accessibility</strong>
 - Full interface in <strong>English / हिंदी / ગુજરાતી</strong>, switchable instantly from Settings and from the welcome screen.
 - Customer names are stored per language with English fallback when a translation is not filled in.
@@ -201,7 +201,7 @@
 - Monsoon Teal &amp; Mist palette applied consistently across light and dark mode.
 - Custom app icon, splash screen and adaptive icon.</p>
 <h3 id="22-browser-app-reference-mvp">2.2 Browser app (reference MVP)</h3>
-<p>A static, offline-first web version of the same product using browser local storage: Today, customers, calendar, pauses, billing, payments, statements with UPI QR, WhatsApp share, EN/HI/GU, light/dark, demo data and JSON/CSV export. It runs at <code>http://localhost:8000</code> and is useful for showing the flow on a laptop, but the <strong>Android app is the deliverable</strong>.</p>
+<p>A static, offline-first web version of the same product using browser local storage: Today, customers, calendar, pauses, billing, payments, printable bills with UPI QR, a WhatsApp chat link, EN/HI/GU, light/dark, demo data and JSON/CSV export. It runs at <code>http://localhost:8000</code> and is useful for showing the flow on a laptop, but the <strong>Android app is the deliverable</strong>.</p>
 <blockquote>
 <p>The two apps share the same frozen business rules. The browser version is the validated reference; the Android version is the productised port with a proper local database.</p>
 </blockquote>
@@ -243,7 +243,7 @@
 </tr>
 <tr>
 <td>Build tested</td>
-<td><code>smart-milk.apk</code>, built 11:26, <code>versionName 0.1.0</code>, <code>versionCode 1</code></td>
+<td><code>smart-milk.apk</code>, built 14:49, <code>versionName 0.1.0</code>, <code>versionCode 1</code></td>
 </tr>
 <tr>
 <td>Install method</td>
@@ -300,11 +300,23 @@
 <td>Pass</td>
 </tr>
 <tr>
-<td>WhatsApp share (Gujarati) opens <code>+91 98250 10000</code> with full Gujarati statement and UPI link</td>
+<td>PDF layout (EN/HI/GU) renders business, customer, delivery lines, totals and UPI block</td>
 <td>Pass</td>
 </tr>
 <tr>
-<td>WhatsApp share (Hindi) opens the same chat with full Hindi statement</td>
+<td>PDF share opens the Android share sheet with a PDF file and no text body</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Sharing to WhatsApp delivers a 2-page PDF document with no message text</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Today card: Delivered / Skip sit in their own full-width row with no overlap</td>
+<td>Pass (EN/HI/GU)</td>
+</tr>
+<tr>
+<td>Demo customer and vendor numbers are limited to 9427149323 / 9714741372</td>
 <td>Pass</td>
 </tr>
 <tr>
@@ -342,11 +354,11 @@
 </tr>
 <tr>
 <td>Size</td>
-<td>32,201,809 bytes (~30.7 MiB)</td>
+<td>32,230,793 bytes (~30.7 MiB)</td>
 </tr>
 <tr>
 <td>SHA-256</td>
-<td><code>DEF169885D714DCC4600287268034B8A32C6F7D1067386440A2B7056C1E428E6</code></td>
+<td><code>C0AE698BBF99E8D8B9D9297BB9057AD2A50EAA36799DD9933818F84B1EC0CF04</code></td>
 </tr>
 <tr>
 <td>Signing</td>
@@ -383,8 +395,8 @@
 <li>On <strong>Today</strong>, tap <strong>Delivered</strong> for Asha Patel, then <strong>+ Extra</strong> once. Watch the totals update.</li>
 <li>Open <strong>Customers → + Add</strong>, type a name and see the <code>EN · हिंदी · ગુજરાતી</code> preview chips. Close without saving if you prefer.</li>
 <li>Open <strong>Billing</strong>, choose December 2026, tap <strong>Create / Refresh draft</strong>, then open Asha Patel's bill.</li>
-<li>Tap <strong>Send on WhatsApp</strong>. WhatsApp opens the chat with the complete statement. Press send to deliver it, or back out to cancel.</li>
-<li>In <strong>Settings</strong>, switch the language and repeat step 6 — the statement is generated in the new language.</li>
+<li>Tap <strong>Share bill as PDF</strong>. The Android share sheet opens with the PDF; pick WhatsApp, choose a demo contact, and confirm the PDF arrives with no prefilled message.</li>
+<li>In <strong>Settings</strong>, switch the language, open the bill again and share it — the PDF is generated in the new language, including the customer's name in that script.</li>
 <li>In <strong>Settings</strong>, tap <strong>Export</strong> to see the JSON backup, and <strong>Sync now</strong> to see the sync status message.</li>
 </ol>
 <p><strong>Demo caveat:</strong> this build ships with demo data. Uninstalling the app removes that data; use <strong>Settings → Export</strong> first if you want to keep anything you enter.</p>
@@ -644,7 +656,7 @@ PostgreSQL 16 (Docker container, persistent volume)
 <tr>
 <td>Statements</td>
 <td>Server-rendered PDF statement endpoint</td>
-<td>Statements are currently WhatsApp text + UPI link</td>
+<td>Bills are currently rendered on-device as a PDF + UPI link</td>
 </tr>
 <tr>
 <td>Reports</td>
@@ -883,8 +895,8 @@ PostgreSQL 16 (Docker container, persistent volume)
 </tr>
 <tr>
 <td>7</td>
-<td>WhatsApp share is <strong>click-to-chat</strong>, not automated sending</td>
-<td>Vendor taps send in WhatsApp</td>
+<td>Bill sharing is <strong>manual</strong> through the share sheet</td>
+<td>Vendor picks WhatsApp and taps send; no automated delivery</td>
 <td>By design; no Business API cost. Upgrade optional later</td>
 </tr>
 <tr>
@@ -953,7 +965,7 @@ curl http://localhost:8080/healthz
 # Create a customer
 curl -X POST http://localhost:8080/v1/customers \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;id&quot;:&quot;c1&quot;,&quot;vendorId&quot;:&quot;v1&quot;,&quot;name&quot;:&quot;Asha Patel&quot;,&quot;defaultQty&quot;:1,&quot;mobile&quot;:&quot;+919825010000&quot;}'
+  -d '{&quot;id&quot;:&quot;c1&quot;,&quot;vendorId&quot;:&quot;v1&quot;,&quot;name&quot;:&quot;Asha Patel&quot;,&quot;defaultQty&quot;:1,&quot;mobile&quot;:&quot;+919427149323&quot;}'
 
 # Push one queued change
 curl -X POST http://localhost:8080/v1/sync/push \

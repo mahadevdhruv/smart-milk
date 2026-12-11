@@ -1,12 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, Share, Linking, useColorScheme } from 'react-native';
+import { View, Text, ScrollView, Pressable, StyleSheet, Linking, useColorScheme } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { colors } from '../../src/theme/tokens';
 import { StatusChip } from '../../src/components/StatusChip';
 import { useAppStore } from '../../src/store/AppStore';
 import { money, litres, todayIso, monthKey } from '../../src/lib/format';
-import { displayName, monthLabel, translate, whatsappNumber } from '../../src/i18n';
+import { displayName, monthLabel, translate } from '../../src/i18n';
+import { shareBillPdf } from '../../src/lib/billPdf';
 
 export default function BillDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -15,7 +16,8 @@ export default function BillDetailScreen() {
   const { state, dispatch } = useAppStore();
   const lang = state.vendor.language;
   const tr = (key: string, vars?: Record<string, string | number>) => translate(lang, key, vars);
-  const [waMsg, setWaMsg] = useState('');
+  const [pdfMsg, setPdfMsg] = useState('');
+  const [pdfBusy, setPdfBusy] = useState(false);
 
   const bill = state.bills.find((b: any) => b.id === id);
   const customer = state.customers.find((x: any) => x.id === bill?.customerId);
@@ -36,33 +38,17 @@ export default function BillDetailScreen() {
     ? `upi://pay?pa=${encodeURIComponent(vendor.upiId)}&pn=${encodeURIComponent(vendor.businessName || vendor.name || 'Smart Milk')}&am=${encodeURIComponent((bill.amountPayable || 0).toFixed(2))}&cu=INR&tn=${encodeURIComponent(`Milk ${monthText}`)}`
     : '';
 
-  const statement = [
-    `${vendor.businessName}`,
-    tr('st.title', { month: monthText }),
-    tr('st.customer', { name: customerName }),
-    tr('st.period', { a: bill.periodStart, b: bill.periodEnd }),
-    tr('st.qty', { v: litres(bill.totalQty) }),
-    tr('st.due', { v: money(bill.amountDue) }),
-    tr('st.prev', { v: money(bill.previousBalance) }),
-    tr('st.adj', { v: money(bill.adjustments) }),
-    tr('st.paid', { v: money(bill.paymentsInPeriod) }),
-    tr('st.rounding', { v: money(bill.roundingDiff) }),
-    tr('st.payable', { v: money(bill.amountPayable) }),
-    vendor.upiId ? tr('st.upi', { id: vendor.upiId }) : '',
-    upiUri ? tr('st.upiLink', { url: upiUri }) : '',
-    vendor.footer || '',
-  ].filter(Boolean).join('\n');
-
-  const share = async () => {
-    try { await Share.share({ message: statement }); } catch {}
-  };
-
-  const openWhatsApp = async () => {
-    const num = whatsappNumber(customer?.mobile);
-    if (!num) { setWaMsg(tr('msg.noMobile')); return; }
-    setWaMsg('');
-    const url = `https://wa.me/${num}?text=${encodeURIComponent(statement)}`;
-    try { await Linking.openURL(url); } catch { setWaMsg(tr('msg.waError')); }
+  const sharePdf = async () => {
+    if (pdfBusy) return;
+    setPdfMsg('');
+    setPdfBusy(true);
+    try {
+      await shareBillPdf({ bill, customer, vendor, lang });
+    } catch (err: any) {
+      setPdfMsg(err?.message === 'sharing-unavailable' ? tr('msg.pdfUnavailable') : tr('msg.pdfError'));
+    } finally {
+      setPdfBusy(false);
+    }
   };
 
   return (
@@ -101,16 +87,20 @@ export default function BillDetailScreen() {
             <Text style={{ color: c.delivered, fontWeight: '700' }}>{tr('bd.locked')}</Text>
           </View>
         )}
-        <Pressable onPress={share} style={[styles.primaryBtn, { backgroundColor: c.secondaryContainer, flex: 1 }]}>
-          <Text style={{ color: c.onSecondaryContainer, fontWeight: '700' }}>{tr('bd.share')}</Text>
-        </Pressable>
       </View>
 
-      <Pressable onPress={openWhatsApp} accessibilityRole="button" accessibilityLabel={tr('bd.whatsapp')} style={[styles.primaryBtn, { backgroundColor: '#25D366', flexDirection: 'row', gap: 8 }]}>
-        <MaterialCommunityIcons name="whatsapp" size={20} color="#0B3D2E" />
-        <Text style={{ color: '#0B3D2E', fontWeight: '800' }}>{tr('bd.whatsapp')}</Text>
+      <Pressable
+        onPress={sharePdf}
+        disabled={pdfBusy}
+        accessibilityRole="button"
+        accessibilityLabel={tr('pdf.shareTitle')}
+        accessibilityState={{ busy: pdfBusy, disabled: pdfBusy }}
+        style={[styles.primaryBtn, { backgroundColor: c.primaryContainer, flexDirection: 'row', gap: 8, opacity: pdfBusy ? 0.7 : 1 }]}
+      >
+        <MaterialCommunityIcons name="file-pdf-box" size={22} color={c.onPrimaryContainer} />
+        <Text style={{ color: c.onPrimaryContainer, fontWeight: '800' }}>{pdfBusy ? tr('pdf.preparing') : tr('bd.sharePdf')}</Text>
       </Pressable>
-      {waMsg ? <Text style={{ color: c.error, fontSize: 12, textAlign: 'center' }}>{waMsg}</Text> : null}
+      {pdfMsg ? <Text style={{ color: c.error, fontSize: 12, textAlign: 'center' }}>{pdfMsg}</Text> : null}
 
       {upiUri ? (
         <Pressable onPress={() => Linking.openURL(upiUri).catch(() => {})} style={[styles.primaryBtn, { backgroundColor: c.surfaceContainer }]}>
@@ -132,10 +122,6 @@ export default function BillDetailScreen() {
         ))}
       </View>
 
-      <View style={[styles.card, { backgroundColor: c.surfaceLowest, borderColor: c.outlineVariant, gap: 8 }]}>
-        <Text style={{ color: c.onBackground, fontWeight: '700', fontSize: 16 }}>{tr('bd.preview')}</Text>
-        <Text selectable style={{ color: c.outline, lineHeight: 20, fontFamily: 'monospace' }}>{statement}</Text>
-      </View>
     </ScrollView>
   );
 }

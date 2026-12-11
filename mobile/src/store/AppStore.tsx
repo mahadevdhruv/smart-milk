@@ -24,7 +24,7 @@ export function seedState(): AppState {
   const vendorId = uid();
   const s: AppState = {
     meta: { version: 1, vendorId, deviceId: uid(), timezone: 'Asia/Kolkata' },
-    vendor: { id: vendorId, name: 'Ketan Patel', businessName: 'Patel Dudh Seva', mobile: '+91 98250 12345', address: 'Sphere, Gujarat', upiId: 'patel@upi', language: 'en', footer: 'Thank you for your trust.' },
+    vendor: { id: vendorId, name: 'Ketan Patel', businessName: 'Patel Dudh Seva', mobile: '+91 9427149323', address: 'Sphere, Gujarat', upiId: 'patel@upi', language: 'en', footer: 'Thank you for your trust.' },
     settings: { theme: 'light', rounding: 'nearest_rupee', showUpiQr: true, offlineSimulated: false, seenWelcome: false },
     customers: [], rateCards: [], pauses: [], deliveryEntries: [], bills: [], payments: [], adjustments: [], outbox: [], lastSyncAt: null, syncCursor: 0,
     flash: null,
@@ -33,7 +33,7 @@ export function seedState(): AppState {
   const qtys = [1, 1.5, 2];
   names.forEach((name, i) => {
     const id = uid();
-    const cust = ensureNameI18n({ id, vendorId, name, mobile: '+91 98' + (250 + i) + ' 1000' + i, address: ['Gandhi Nagar', 'Nehru Nagar', 'Old City'][i], defaultQty: qtys[i], weeklySchedule: { 0: qtys[i] + 0.25 }, rounding: 'inherit', showUpiQr: true, routeOrder: i + 1, startDate: '2026-01-01', isArchived: false, version: 1, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    const cust = ensureNameI18n({ id, vendorId, name, mobile: i % 2 === 0 ? '+91 9714741372' : '+91 9427149323', address: ['Gandhi Nagar', 'Nehru Nagar', 'Old City'][i], defaultQty: qtys[i], weeklySchedule: { 0: qtys[i] + 0.25 }, rounding: 'inherit', showUpiQr: true, routeOrder: i + 1, startDate: '2026-01-01', isArchived: false, version: 1, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
     s.customers.push(cust);
     s.rateCards.push({ id: uid(), vendorId, customerId: id, rate: 60, effectiveFrom: '2026-01-01', createdAt: new Date().toISOString() });
   });

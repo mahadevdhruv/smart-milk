@@ -10,7 +10,7 @@
 
 ## 1. Bottom line
 
-The product is **usable and testable today** as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and send a fully formatted bill on WhatsApp in **English, Hindi or Gujarati** — all without a network connection.
+The product is **usable and testable today** as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and share a fully formatted PDF bill on WhatsApp in **English, Hindi or Gujarati** - all without a network connection.
 
 The server side is **built but not production-ready**. The Go API runs, the business logic is implemented and tested, and the Android app can already push and pull changes from it. However, the API currently stores data in memory (it resets on restart), has no login/authentication, and does not yet separate one vendor's data from another. Those three items — **PostgreSQL persistence, authentication, and vendor scoping** — are the gate between "working demo" and "pilot with real customer data".
 
@@ -20,7 +20,7 @@ The server side is **built but not production-ready**. The Go API runs, the busi
 | Browser app (reference MVP) | **Done** | Runs locally; useful for desktop demos |
 | Daily deliveries, customers, pauses, calendar | **Done** | Offline-first, saved on the device |
 | Billing, finalisation, adjustments, payments | **Done** | Draft → finalise lock → adjustments |
-| WhatsApp bill sharing (EN/HI/GU) | **Done** | Opens the correct chat with a full statement |
+| PDF bill sharing (EN/HI/GU) | **Done** | Shares a PDF via the Android share sheet; WhatsApp, email or Drive |
 | Local storage and offline outbox | **Done** | SQLite snapshot + queued changes |
 | Go API — business logic and endpoints | **Partial** | Works, but on an in-memory store |
 | PostgreSQL persistence | **Partial** | Schema and migrations written; store not wired |
@@ -50,8 +50,8 @@ Built with Expo / React Native, packaged as an installable APK. Everything is st
 - Bill detail shows total quantity, amount due, previous balance, adjustments, payments received in the period, rounding and final payable amount.
 - **Finalise** locks a bill. Later corrections to a finalised month are posted as adjustments to the next bill rather than silently rewriting history.
 - **Payments** can be recorded for a customer (amount, cash mode, optional reference) and immediately reduce the outstanding balance.
-- **Statement sharing** builds a complete bill message — business name, customer name, period, quantity, all amounts, UPI ID and a UPI payment link — and opens WhatsApp addressed to the customer's number.
-- Statement sharing follows the selected language: the same bill is sent in **English, Hindi or Gujarati**, including the customer's name in that script.
+- **Bill sharing** renders a complete PDF statement — business name, customer name, period, every delivery line, all amounts, UPI ID and a UPI payment link — and opens the Android share sheet so the vendor can send it through WhatsApp, email or Drive.
+- Bill sharing follows the selected language: the same PDF is generated in **English, Hindi or Gujarati**, including the customer's name in that script. The PDF is shared as a file with no text message.
 
 **Language and accessibility**
 - Full interface in **English / हिंदी / ગુજરાતી**, switchable instantly from Settings and from the welcome screen.
@@ -71,7 +71,7 @@ Built with Expo / React Native, packaged as an installable APK. Everything is st
 
 ### 2.2 Browser app (reference MVP)
 
-A static, offline-first web version of the same product using browser local storage: Today, customers, calendar, pauses, billing, payments, statements with UPI QR, WhatsApp share, EN/HI/GU, light/dark, demo data and JSON/CSV export. It runs at `http://localhost:8000` and is useful for showing the flow on a laptop, but the **Android app is the deliverable**.
+A static, offline-first web version of the same product using browser local storage: Today, customers, calendar, pauses, billing, payments, printable bills with UPI QR, a WhatsApp chat link, EN/HI/GU, light/dark, demo data and JSON/CSV export. It runs at `http://localhost:8000` and is useful for showing the flow on a laptop, but the **Android app is the deliverable**.
 
 > The two apps share the same frozen business rules. The browser version is the validated reference; the Android version is the productised port with a proper local database.
 
@@ -99,7 +99,7 @@ Final verification was performed on a physical phone, not an emulator.
 | Device | RMX3844 |
 | Android version | Android 16 |
 | Test date | 11 December 2026 |
-| Build tested | `smart-milk.apk`, built 11:26, `versionName 0.1.0`, `versionCode 1` |
+| Build tested | `smart-milk.apk`, built 14:49, `versionName 0.1.0`, `versionCode 1` |
 | Install method | Uninstall → fresh install via ADB, to reproduce a true first launch |
 
 | Test | Result |
@@ -114,8 +114,11 @@ Final verification was performed on a physical phone, not an emulator.
 | Previous/next day and month accessibility labels are localized | Pass |
 | Generate December bills for 3 demo customers | Pass |
 | Bill detail amounts and status chips (colour + icon + label) | Pass |
-| WhatsApp share (Gujarati) opens `+91 98250 10000` with full Gujarati statement and UPI link | Pass |
-| WhatsApp share (Hindi) opens the same chat with full Hindi statement | Pass |
+| PDF layout (EN/HI/GU) renders business, customer, delivery lines, totals and UPI block | Pass |
+| PDF share opens the Android share sheet with a PDF file and no text body | Pass |
+| Sharing to WhatsApp delivers a 2-page PDF document with no message text | Pass |
+| Today card: Delivered / Skip sit in their own full-width row with no overlap | Pass (EN/HI/GU) |
+| Demo customer and vendor numbers are limited to 9427149323 / 9714741372 | Pass |
 | Switch back to English — UI and names restore | Pass |
 | Force-stop and relaunch — data persists, app returns to Today | Pass |
 
@@ -130,8 +133,8 @@ Final verification was performed on a physical phone, not an emulator.
 | File | `mobile/dist/smart-milk.apk` |
 | Package | `com.smartmilk.app` |
 | Version | `0.1.0` (versionCode 1) |
-| Size | 32,201,809 bytes (~30.7 MiB) |
-| SHA-256 | `DEF169885D714DCC4600287268034B8A32C6F7D1067386440A2B7056C1E428E6` |
+| Size | 32,230,793 bytes (~30.7 MiB) |
+| SHA-256 | `C0AE698BBF99E8D8B9D9297BB9057AD2A50EAA36799DD9933818F84B1EC0CF04` |
 | Signing | Debug key (test only) |
 | Architecture | arm64 (64-bit ARM) |
 | Minimum Android | Android 7.0 (API 24) and above |
@@ -153,8 +156,8 @@ Final verification was performed on a physical phone, not an emulator.
 3. On **Today**, tap **Delivered** for Asha Patel, then **+ Extra** once. Watch the totals update.
 4. Open **Customers → + Add**, type a name and see the `EN · हिंदी · ગુજરાતી` preview chips. Close without saving if you prefer.
 5. Open **Billing**, choose December 2026, tap **Create / Refresh draft**, then open Asha Patel's bill.
-6. Tap **Send on WhatsApp**. WhatsApp opens the chat with the complete statement. Press send to deliver it, or back out to cancel.
-7. In **Settings**, switch the language and repeat step 6 — the statement is generated in the new language.
+6. Tap **Share bill as PDF**. The Android share sheet opens with the PDF; pick WhatsApp, choose a demo contact, and confirm the PDF arrives with no prefilled message.
+7. In **Settings**, switch the language, open the bill again and share it — the PDF is generated in the new language, including the customer's name in that script.
 8. In **Settings**, tap **Export** to see the JSON backup, and **Sync now** to see the sync status message.
 
 **Demo caveat:** this build ships with demo data. Uninstalling the app removes that data; use **Settings → Export** first if you want to keep anything you enter.
@@ -279,7 +282,7 @@ All routes are under `/v1` except the health check. **Important:** the endpoints
 | Vendor | `GET/PUT /v1/vendor`, device registration | Profile currently lives only on the phone |
 | Scoping | Vendor-ID middleware on every query | Today all data is global; two vendors would see each other's records |
 | Adjustments | `GET/POST /v1/adjustments` | Adjustments can only arrive through sync/import today |
-| Statements | Server-rendered PDF statement endpoint | Statements are currently WhatsApp text + UPI link |
+| Statements | Server-rendered PDF statement endpoint | Bills are currently rendered on-device as a PDF + UPI link |
 | Reports | Route sheet, monthly collection, outstanding report | Needed for day-to-day operations at scale |
 | Admin | Backup/restore triggers, audit export | Ops and support |
 | Hardening | Rate limiting, request logging, error tracking, CORS allowlist | Required before public exposure |
@@ -360,7 +363,7 @@ Effort is **indicative for one developer** and excludes review/QA waiting time. 
 | 4 | No **automatic background sync** | Vendor must tap Sync now | B4 |
 | 5 | Conflicts are **last-write-wins** | A concurrent edit can overwrite another | A4; low risk with a single vendor device |
 | 6 | **Uninstall loses local data** | Demo data and any trial entries disappear | Settings → Export first; real deployments use server sync + backup |
-| 7 | WhatsApp share is **click-to-chat**, not automated sending | Vendor taps send in WhatsApp | By design; no Business API cost. Upgrade optional later |
+| 7 | Bill sharing is **manual** through the share sheet | Vendor picks WhatsApp and taps send; no automated delivery | By design; no Business API cost. Upgrade optional later |
 | 8 | Past unrecorded days count as **delivered** | Month-end totals assume milk was left | Matches common practice; confirm or change before pilot (Section 9) |
 | 9 | Names need **manual transliteration** | Hindi/Gujarati name may fall back to English if not filled | Form captures all three; preview shows exactly what will be sent |
 | 10 | **Android/arm64 only** in this build | No iOS, no 32-bit devices | iOS is Phase C; arm64 covers current phones |
@@ -415,7 +418,7 @@ curl http://localhost:8080/healthz
 # Create a customer
 curl -X POST http://localhost:8080/v1/customers \
   -H "Content-Type: application/json" \
-  -d '{"id":"c1","vendorId":"v1","name":"Asha Patel","defaultQty":1,"mobile":"+919825010000"}'
+  -d '{"id":"c1","vendorId":"v1","name":"Asha Patel","defaultQty":1,"mobile":"+919427149323"}'
 
 # Push one queued change
 curl -X POST http://localhost:8080/v1/sync/push \
