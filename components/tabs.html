@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabs — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Tabs</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Underline tabs for switching views within a screen; icon tabs for primary navigation. The active state uses
+      peacock teal and never relies on colour alone — icons are always filled when selected.
+    </p>
+  </header>
+
+  <!-- COMPONENT: tabs-horizontal -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">tabs-horizontal</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <div class="w-full max-w-[420px] border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-lg" role="tablist" aria-label="Customer sections">
+          <button type="button" role="tab" aria-selected="true" class="relative pb-sm font-label text-label-lg text-light-primary-container dark:text-dark-primary">
+            This month
+            <span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary" aria-hidden="true"></span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="pb-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            Bills
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="pb-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            Payments
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="pb-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            Rates
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT: tabs-with-icon -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">tabs-with-icon</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <div class="w-full max-w-[420px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-xs" role="tablist" aria-label="Delivery filter">
+        <button type="button" role="tab" aria-selected="true" class="flex w-full items-center justify-center gap-xs min-h-[44px] rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[18px] is-filled" aria-hidden="true">local_drink</span>
+          <span>Today</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="flex w-full items-center justify-center gap-xs min-h-[44px] rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          <span>Customers</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT: tab-bar -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">tab-bar (primary navigation)</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <nav class="flex w-full max-w-[420px] items-center justify-between rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-xs py-sm" aria-label="Primary">
+        <button type="button" aria-current="page" class="flex flex-1 flex-col items-center justify-center gap-xs min-h-[52px] text-light-primary-container dark:text-dark-primary">
+          <span class="material-symbols-outlined is-filled" aria-hidden="true">local_drink</span>
+          <span class="font-label text-label-sm">Today</span>
+        </button>
+        <button type="button" class="flex flex-1 flex-col items-center justify-center gap-xs min-h-[52px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">group</span>
+          <span class="font-label text-label-sm">Customers</span>
+        </button>
+        <button type="button" class="flex flex-1 flex-col items-center justify-center gap-xs min-h-[52px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-sm">Billing</span>
+        </button>
+        <button type="button" class="flex flex-1 flex-col items-center justify-center gap-xs min-h-[52px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm">Settings</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Card — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Customer card</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Name, address, default quantity and rate on the left. Outstanding amount appears on the right only when it is
+      greater than zero, using the money colour.
+    </p>
+  </header>
+
+  <!-- COMPONENT: customer-card -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">customer-card · states</h2>
+    <div class="demo-stage space-y-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+
+      <!-- Active, amounts owed -->
+      <button type="button" class="flex w-full max-w-[420px] items-start justify-between gap-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md text-left transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+        <span class="min-w-0">
+          <span class="block truncate font-body text-body-strong">Ramesh Patel</span>
+          <span class="mt-xs block truncate font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shop 12, Gate B</span>
+          <span class="mt-xs flex items-center gap-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="tabular-nums">1.5 L</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">₹30 / L</span>
+          </span>
+        </span>
+        <span class="shrink-0 text-right">
+          <span class="block font-numeric text-body-strong tabular-nums text-light-error dark:text-dark-error">₹425.00</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Outstanding</span>
+        </span>
+      </button>
+
+      <!-- Active, fully paid -->
+      <button type="button" class="flex w-full max-w-[420px] items-start justify-between gap-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md text-left transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+        <span class="min-w-0">
+          <span class="block truncate font-body text-body-strong">Sunita Shah</span>
+          <span class="mt-xs block truncate font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flat 4, Neelam Society</span>
+          <span class="mt-xs flex items-center gap-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="tabular-nums">1.0 L</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">₹32 / L</span>
+          </span>
+        </span>
+        <span class="shrink-0 text-right">
+          <span class="block font-numeric text-body-strong tabular-nums text-delivered dark:text-dark-primary">Paid</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No balance</span>
+        </span>
+      </button>
+
+      <!-- Archived -->
+      <button type="button" class="flex w-full max-w-[420px] items-start justify-between gap-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-md text-left opacity-60" disabled>
+        <span class="min-w-0">
+          <span class="flex items-center gap-sm">
+            <span class="block truncate font-body text-body-strong">Meena Joshi</span>
+            <span class="inline-flex items-center rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high px-sm py-[2px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Archived</span>
+          </span>
+          <span class="mt-xs block truncate font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Paused 10–14 Dec</span>
+          <span class="mt-xs flex items-center gap-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="tabular-nums">1.0 L</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">₹30 / L</span>
+          </span>
+        </span>
+        <span class="shrink-0 text-right">
+          <span class="block font-numeric text-body-strong tabular-nums text-light-error dark:text-dark-error">₹120.00</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Outstanding</span>
+        </span>
+      </button>
+
+      <!-- Needs setup -->
+      <button type="button" class="flex w-full max-w-[420px] items-center justify-between gap-md rounded-md border border-dashed border-light-primary-container dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md text-left">
+        <span class="min-w-0">
+          <span class="block truncate font-body text-body-strong">Kiran Desai</span>
+          <span class="mt-xs block truncate font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Imported from contacts</span>
+        </span>
+        <span class="inline-flex shrink-0 items-center gap-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container px-md py-xs font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+          Needs setup
+        </span>
+      </button>
+
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

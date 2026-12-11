@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantity Stepper — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Quantity stepper</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Large 56dp minus and plus buttons with the value in the centre. Steps of 0.25 L; the value can be tapped to type
+      directly. Quick chips cover the common quantities.
+    </p>
+  </header>
+
+  <!-- COMPONENT: quantity-stepper -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">quantity-stepper</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-2xl rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+      <div class="inline-flex items-center gap-lg">
+        <button type="button" aria-label="Decrease quantity" class="inline-flex h-14 w-14 items-center justify-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">remove</span>
+        </button>
+
+        <div class="min-w-[96px] text-center">
+          <p class="font-numeric text-numeric-lg tabular-nums">1.50</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">litres</p>
+        </div>
+
+        <button type="button" aria-label="Increase quantity" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change ease-state-change hover:bg-light-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <div class="h-10 w-px bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></div>
+
+      <div class="inline-flex items-center gap-lg opacity-50">
+        <button type="button" aria-label="Decrease quantity (limit reached)" disabled class="inline-flex h-14 w-14 items-center justify-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-not-allowed">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">remove</span>
+        </button>
+        <div class="min-w-[96px] text-center">
+          <p class="font-numeric text-numeric-lg tabular-nums">0.00</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">litres</p>
+        </div>
+        <button type="button" aria-label="Increase quantity" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPONENT: quantity-quick-chips -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">quantity-quick-chips</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-primary-container dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+        0.5 L
+      </button>
+      <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        1 L
+      </button>
+      <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        1.5 L
+      </button>
+      <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        2 L
+      </button>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

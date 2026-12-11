@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bill Summary — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Bill summary</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      The payable amount is the largest number on the card. Line items align on a right-hand column with tabular
+      numerals. If the rate changed mid-month, a tappable breakdown replaces the single rate row.
+    </p>
+  </header>
+
+  <!-- COMPONENT: bill-summary -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">bill-summary</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="w-full max-w-[420px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+        <div class="flex items-start justify-between gap-sm">
+          <div>
+            <p class="font-headline text-headline-md">November 2026</p>
+            <p class="mt-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ramesh Patel</p>
+          </div>
+          <span class="inline-flex items-center gap-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container px-md py-xs font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            Finalised
+          </span>
+        </div>
+
+        <dl class="mt-lg space-y-sm">
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total milk</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">42.50 L</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Rate</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">₹30.00 / L</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Amount for month</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">₹1,275.00</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Previous balance</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">₹150.00</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Payments received</dt>
+            <dd class="font-numeric text-body-strong tabular-nums text-delivered dark:text-dark-primary">−₹1,000.00</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Adjustments</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">₹0.00</dd>
+          </div>
+        </dl>
+
+        <div class="mt-md flex items-end justify-between gap-md border-t border-light-outline-variant dark:border-dark-outline-variant pt-md">
+          <dt class="font-body text-body-strong">Amount payable</dt>
+          <dd class="font-numeric text-numeric-lg tabular-nums text-light-error dark:text-dark-error">₹425.00</dd>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT: bill-summary-rate-change -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">bill-summary · mid-month rate change</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="w-full max-w-[420px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+        <p class="font-headline text-headline-md">November 2026</p>
+        <p class="mt-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ramesh Patel</p>
+
+        <dl class="mt-lg space-y-sm">
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total milk</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">42.50 L</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Rate</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">₹30.00 to ₹32.00 / L</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-md">
+            <dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Amount for month</dt>
+            <dd class="font-numeric text-body-strong tabular-nums">₹1,296.00</dd>
+          </div>
+        </dl>
+
+        <div class="mt-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container p-md">
+          <p class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">Rate breakdown</p>
+          <dl class="mt-xs space-y-xs">
+            <div class="flex items-baseline justify-between gap-md font-label text-label-sm">
+              <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">1–14 Nov · 21.00 L</dt>
+              <dd class="font-numeric tabular-nums">₹30.00 / L</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-md font-label text-label-sm">
+              <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">15–30 Nov · 21.50 L</dt>
+              <dd class="font-numeric tabular-nums">₹32.00 / L</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mt-md flex items-end justify-between gap-md border-t border-light-outline-variant dark:border-dark-outline-variant pt-md">
+          <dt class="font-body text-body-strong">Amount payable</dt>
+          <dd class="font-numeric text-numeric-lg tabular-nums text-light-error dark:text-dark-error">₹1,296.00</dd>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

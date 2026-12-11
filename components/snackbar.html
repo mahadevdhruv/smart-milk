@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snackbar — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Snackbar &amp; undo</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Appears above the tab bar, visible for 5 seconds. Used after a status or quantity change, or when a customer is
+      archived. Undo beats a confirmation dialog for reversible actions.
+    </p>
+  </header>
+
+  <!-- COMPONENT: snackbar-undo -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">snackbar-undo</h2>
+    <div class="demo-stage space-y-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+
+      <div class="flex items-center justify-between gap-md rounded-md bg-light-inverse-surface dark:bg-dark-inverse-surface px-md py-sm text-light-inverse-on-surface dark:text-dark-inverse-on-surface shadow-lg">
+        <p class="font-body text-body-md">Marked as delivered.</p>
+        <button type="button" class="font-label text-label-lg text-light-inverse-primary dark:text-dark-inverse-primary hover:underline underline-offset-2">Undo</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-md rounded-md bg-light-inverse-surface dark:bg-dark-inverse-surface px-md py-sm text-light-inverse-on-surface dark:text-dark-inverse-on-surface shadow-lg">
+        <p class="font-body text-body-md">Saved on your phone. It will sync when you are online.</p>
+        <button type="button" class="font-label text-label-lg text-light-inverse-primary dark:text-dark-inverse-primary hover:underline underline-offset-2">Undo</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-md rounded-md bg-light-error-container px-md py-sm text-light-on-error-container shadow-lg">
+        <p class="flex items-center gap-xs font-body text-body-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+          Payment not saved. Tap to retry.
+        </p>
+        <button type="button" class="font-label text-label-lg hover:underline underline-offset-2">Retry</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPONENT: snackbar-in-context -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">snackbar · above the tab bar</h2>
+    <div class="demo-stage flex justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="relative h-56 w-full max-w-[360px] overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface">
+        <div class="p-md">
+          <div class="flex items-center justify-between rounded-md border border-delivered bg-delivered-container p-md">
+            <span class="font-body text-body-strong text-on-delivered-container">Sunita Shah</span>
+            <span class="font-numeric text-body-strong tabular-nums text-on-delivered-container">1.0 L</span>
+          </div>
+        </div>
+        <div class="absolute inset-x-sm bottom-sm flex items-center justify-between gap-md rounded-md bg-light-inverse-surface px-md py-sm text-light-inverse-on-surface shadow-lg">
+          <p class="font-body text-body-md">Delivered · 1.0 L</p>
+          <button type="button" class="font-label text-label-lg text-light-inverse-primary hover:underline underline-offset-2">Undo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

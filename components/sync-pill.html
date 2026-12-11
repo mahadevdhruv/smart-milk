@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sync Pill — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Sync pill</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      A compact, calm indicator in the Today app bar. Offline is a normal state, never an error. Tapping opens the Sync
+      sheet with the last synced time, pending count and a "Sync now" button.
+    </p>
+  </header>
+
+  <!-- COMPONENT: sync-pill -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">sync-pill · states</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+      <!-- Synced -->
+      <button type="button" class="inline-flex items-center gap-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-md py-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined is-filled text-[16px] text-delivered dark:text-dark-primary" aria-hidden="true">check_circle</span>
+        Synced
+      </button>
+
+      <!-- Syncing -->
+      <button type="button" class="inline-flex items-center gap-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-secondary-container dark:bg-dark-secondary-container px-md py-xs font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">
+        <span class="material-symbols-outlined text-[16px] animate-spin" aria-hidden="true">sync</span>
+        Syncing…
+      </button>
+
+      <!-- Offline -->
+      <button type="button" class="inline-flex items-center gap-xs rounded-full border border-skipped bg-skipped-container px-md py-xs font-label text-label-sm text-on-skipped-container">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+        Offline · saved on phone
+      </button>
+
+      <!-- Attention -->
+      <button type="button" class="inline-flex items-center gap-xs rounded-full border border-skipped bg-skipped-container px-md py-xs font-label text-label-sm text-on-skipped-container">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+        Needs attention
+        <span class="ml-xs inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-skipped px-xs font-numeric text-[11px] tabular-nums text-on-skipped">2</span>
+      </button>
+
+      <!-- Error -->
+      <button type="button" class="inline-flex items-center gap-xs rounded-full border border-light-error bg-light-error-container px-md py-xs font-label text-label-sm text-light-on-error-container">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync_problem</span>
+        Sync failed · tap to retry
+      </button>
+
+    </div>
+  </section>
+
+  <!-- COMPONENT: sync-pill-in-bar -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">sync-pill · in app bar</h2>
+    <div class="demo-stage flex justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="flex w-full max-w-[360px] items-center justify-between gap-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-md py-sm">
+        <button type="button" aria-label="Previous day" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Sat, 8 Dec 2026</span>
+        <button type="button" class="inline-flex items-center gap-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-sm py-[2px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined is-filled text-[14px] text-delivered dark:text-dark-primary" aria-hidden="true">check_circle</span>
+          Synced
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

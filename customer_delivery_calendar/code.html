@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Delivery Calendar — Ramesh Patel | Smart Milk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'delivered': '#1F7A5C',
+        'on-delivered': '#FFFFFF',
+        'delivered-container': '#DDF2EA',
+        'on-delivered-container': '#124A37',
+        'skipped': '#9A6B1F',
+        'on-skipped': '#FFFFFF',
+        'skipped-container': '#FDF3E1',
+        'on-skipped-container': '#5E4010',
+        'paused': '#5B6C8F',
+        'on-paused': '#FFFFFF',
+        'paused-container': '#EBF0F7',
+        'on-paused-container': '#34425E',
+        'extra': '#7A3FB0',
+        'on-extra': '#FFFFFF',
+        'extra-container': '#F3EBF9',
+        'on-extra-container': '#4C2373',
+        'light-primary': '#004352',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4B626A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CEE7F0',
+        'light-on-secondary-container': '#1D343B',
+        'light-tertiary': '#5C3305',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#78491B',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F2F5F7',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F8F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FB',
+        'light-surface-container': '#ECEEEF',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E3E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DBE4E8',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#D5DDE1',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#90D0E5',
+        'dark-primary': '#90D0E5',
+        'dark-on-primary': '#003642',
+        'dark-primary-container': '#0F5C6E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B2CAD3',
+        'dark-on-secondary': '#1D343B',
+        'dark-secondary-container': '#364C54',
+        'dark-on-secondary-container': '#DCEEF5',
+        'dark-tertiary': '#FAB981',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#78491B',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CC',
+        'dark-outline': '#899296',
+        'dark-outline-variant': '#363B3E',
+        'dark-inverse-surface': '#E1E3E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#206679',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'numeric': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-strong': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-lg pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <button type="button" aria-label="Back to customer detail" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ramesh Patel</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Delivery calendar · 1.5 L/day</span>
+        </div>
+      </div>
+
+      <button type="button" aria-label="Pause deliveries" class="inline-flex items-center gap-xs min-h-[40px] px-md py-xs rounded-full bg-paused-container border border-paused text-on-paused-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">pause_circle</span>
+        <span data-design-text-token="label-sm">Pause</span>
+      </button>
+    </header>
+
+    <main class="px-lg flex flex-col gap-lg flex-1">
+
+      <!-- Month Navigator & Hero Total -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-xs">
+          <button type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <div class="px-xs flex flex-col">
+            <span data-design-text-token="body-strong" class="font-body text-body-strong text-light-on-surface">November 2026</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">26 days delivered</span>
+          </div>
+          <button type="button" aria-label="Next month" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <span data-design-text-token="numeric-lg" class="font-numeric text-numeric-lg text-light-primary-container tabular-nums shrink-0">42.5 L</span>
+      </section>
+
+      <!-- Full Month Calendar Grid -->
+      <section aria-label="November 2026 deliveries" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <div class="grid grid-cols-7 gap-xs text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sun</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mon</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tue</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Wed</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Thu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fri</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sat</span>
+
+          <!-- Week 1 (Nov 1 = Sunday) -->
+          <button type="button" data-day="1 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">1</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="2 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">2</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="3 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">3</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="4 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">4</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="5 Nov" data-status="Skipped" data-qty="0.0 L" class="cal-day min-h-[48px] rounded-sm bg-skipped-container text-on-skipped-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">5</span>
+            <span class="font-numeric text-label-sm tabular-nums">—</span>
+          </button>
+          <button type="button" data-day="6 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">6</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="7 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">7</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+
+          <!-- Week 2 -->
+          <button type="button" data-day="8 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">8</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="9 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">9</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="10 Nov" data-status="Extra" data-qty="2.0 L (1.5 L + 0.5 L extra)" class="cal-day min-h-[48px] rounded-sm bg-extra-container border-2 border-light-primary-container text-on-extra-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">10</span>
+            <span class="font-numeric text-label-sm tabular-nums">2.0</span>
+          </button>
+          <button type="button" data-day="11 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">11</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="12 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">12</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="13 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">13</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="14 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">14</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+
+          <!-- Week 3 -->
+          <button type="button" data-day="15 Nov" data-status="Paused" data-qty="0.0 L" class="cal-day min-h-[48px] rounded-sm bg-paused-container text-on-paused-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">15</span>
+            <span class="font-numeric text-label-sm tabular-nums">P</span>
+          </button>
+          <button type="button" data-day="16 Nov" data-status="Paused" data-qty="0.0 L" class="cal-day min-h-[48px] rounded-sm bg-paused-container text-on-paused-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">16</span>
+            <span class="font-numeric text-label-sm tabular-nums">P</span>
+          </button>
+          <button type="button" data-day="17 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">17</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="18 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">18</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="19 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">19</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="20 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">20</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="21 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">21</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+
+          <!-- Week 4 -->
+          <button type="button" data-day="22 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">22</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="23 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">23</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="24 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">24</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="25 Nov" data-status="Skipped" data-qty="0.0 L" class="cal-day min-h-[48px] rounded-sm bg-skipped-container text-on-skipped-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">25</span>
+            <span class="font-numeric text-label-sm tabular-nums">—</span>
+          </button>
+          <button type="button" data-day="26 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">26</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="27 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">27</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="28 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">28</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+
+          <!-- Week 5 -->
+          <button type="button" data-day="29 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">29</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+          <button type="button" data-day="30 Nov" data-status="Delivered" data-qty="1.5 L" class="cal-day min-h-[48px] rounded-sm bg-delivered-container text-on-delivered-container flex flex-col items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-numeric text-label-sm tabular-nums">30</span>
+            <span class="font-numeric text-label-sm tabular-nums">1.5</span>
+          </button>
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-4 gap-xs pt-md border-t border-light-outline-variant">
+          <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-delivered-container">
+            <span class="material-symbols-outlined text-delivered text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            Delivered
+          </span>
+          <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-skipped-container">
+            <span class="material-symbols-outlined text-skipped text-label-lg" aria-hidden="true">remove_circle</span>
+            Skipped
+          </span>
+          <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-paused-container">
+            <span class="material-symbols-outlined text-paused text-label-lg" aria-hidden="true">pause_circle</span>
+            Paused
+          </span>
+          <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-extra-container">
+            <span class="material-symbols-outlined text-extra text-label-lg" aria-hidden="true">add_circle</span>
+            Extra
+          </span>
+        </div>
+      </section>
+
+      <!-- Selected Day Detail Sheet Card -->
+      <section aria-label="Selected day details" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 id="detail-date" data-design-text-token="body-strong" class="font-body text-body-strong text-light-on-surface">Tue, 10 Nov 2026</h2>
+            <p id="detail-qty" data-design-text-token="label-md" class="font-numeric text-label-md tabular-nums text-light-on-surface-variant">2.0 L (1.5 L + 0.5 L extra)</p>
+          </div>
+          <span id="detail-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-extra-container border border-extra text-on-extra-container font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-extra text-label-lg" aria-hidden="true">add_circle</span>
+            <span id="detail-status" data-design-text-token="label-sm">Extra</span>
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between pt-md border-t border-light-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rate ₹30.00 / L</span>
+          <button type="button" class="inline-flex items-center gap-xs min-h-[40px] px-lg py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary-container font-label text-label-md hover:bg-light-secondary-container">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit day</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const days = document.querySelectorAll('.cal-day');
+      const detailDate = document.getElementById('detail-date');
+      const detailQty = document.getElementById('detail-qty');
+      const detailStatus = document.getElementById('detail-status');
+
+      days.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          days.forEach((d) => d.classList.remove('border-2', 'border-light-primary-container'));
+          btn.classList.add('border-2', 'border-light-primary-container');
+          detailDate.textContent = btn.getAttribute('data-day') + ' 2026';
+          detailQty.textContent = btn.getAttribute('data-qty');
+          detailStatus.textContent = btn.getAttribute('data-status');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Components — Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[1000px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Monsoon Teal &amp; Mist</p>
+    <h1 class="font-headline text-headline-lg">Component sticker sheets</h1>
+    <p class="max-w-[62ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      The canonical, styled HTML for every component in the app. Each file is self-contained and uses the shared
+      <code class="rounded bg-light-surface-container dark:bg-dark-surface-container px-xs py-[1px] font-numeric text-[13px]">tailwind.config.js</code>
+      tokens. Toggle the theme from any sheet; the choice carries across files.
+    </p>
+  </header>
+
+  <section class="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
+
+    <a href="./button.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">smart_button</span></span>
+        <h2 class="font-body text-body-strong">Button</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">primary · secondary · text · destructive · icon · with-icon</p>
+    </a>
+
+    <a href="./card.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span></span>
+        <h2 class="font-body text-body-strong">Card</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">elevated · action · interactive · interactive-2</p>
+    </a>
+
+    <a href="./chip.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">label</span></span>
+        <h2 class="font-body text-body-strong">Chip</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">action · input · with-icon</p>
+    </a>
+
+    <a href="./tabs.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">tab</span></span>
+        <h2 class="font-body text-body-strong">Tabs</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">horizontal · with-icon · tab-bar</p>
+    </a>
+
+    <a href="./status-chip.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-delivered-container text-on-delivered-container"><span class="material-symbols-outlined" aria-hidden="true">verified</span></span>
+        <h2 class="font-body text-body-strong">Status chip</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">delivery · bill · sync states</p>
+    </a>
+
+    <a href="./delivery-row.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">view_list</span></span>
+        <h2 class="font-body text-body-strong">Delivery row</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">default · delivered · skipped · paused · extra</p>
+    </a>
+
+    <a href="./quantity-stepper.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">exposure</span></span>
+        <h2 class="font-body text-body-strong">Quantity stepper</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">stepper · quick chips</p>
+    </a>
+
+    <a href="./customer-card.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">badge</span></span>
+        <h2 class="font-body text-body-strong">Customer card</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">active · paid · archived · needs setup</p>
+    </a>
+
+    <a href="./month-calendar.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span></span>
+        <h2 class="font-body text-body-strong">Month calendar</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">grid · status markers · legend</p>
+    </a>
+
+    <a href="./bill-summary.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">request_quote</span></span>
+        <h2 class="font-body text-body-strong">Bill summary</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">summary · mid-month rate change</p>
+    </a>
+
+    <a href="./form-field.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></span>
+        <h2 class="font-body text-body-strong">Form field</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">default · focused · numeric · error · textarea</p>
+    </a>
+
+    <a href="./bottom-sheet.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">bottom_sheet</span></span>
+        <h2 class="font-body text-body-strong">Bottom sheet</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">action sheet · quantity sheet</p>
+    </a>
+
+    <a href="./fab.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container"><span class="material-symbols-outlined" aria-hidden="true">add</span></span>
+        <h2 class="font-body text-body-strong">Floating action button</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">fab · extended · in context</p>
+    </a>
+
+    <a href="./sync-pill.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">cloud_sync</span></span>
+        <h2 class="font-body text-body-strong">Sync pill</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">synced · syncing · offline · attention · error</p>
+    </a>
+
+    <a href="./snackbar.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">undo</span></span>
+        <h2 class="font-body text-body-strong">Snackbar &amp; undo</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">undo · offline saved · error retry</p>
+    </a>
+
+    <a href="./empty-state.html" class="group rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary"><span class="material-symbols-outlined" aria-hidden="true">inbox</span></span>
+        <h2 class="font-body text-body-strong">Empty state</h2>
+      </div>
+      <p class="mt-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">no customers · all done · no bills</p>
+    </a>
+
+  </section>
+
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    Smart Milk · Monsoon Teal &amp; Mist · Every status pairs colour with an icon and a label · Minimum touch target 48dp
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chip — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Chip</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Pills for filters, selected values and compact status. A selected chip uses the filled teal; unselected chips stay
+      outlined on white.
+    </p>
+  </header>
+
+  <!-- COMPONENT: chip-action -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">chip-action</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" aria-pressed="true" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+        All
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        Pending
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        Done
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        Archived
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: chip-input -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">chip-input</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <span class="inline-flex items-center gap-xs min-h-[36px] pl-md pr-xs py-xs rounded-full border border-light-primary-container dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+        <span>Route A</span>
+        <button type="button" aria-label="Remove Route A" class="inline-flex h-6 w-6 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </span>
+      <span class="inline-flex items-center gap-xs min-h-[36px] pl-md pr-xs py-xs rounded-full border border-light-primary-container dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+        <span>Morning</span>
+        <button type="button" aria-label="Remove Morning" class="inline-flex h-6 w-6 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </span>
+      <button type="button" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full border border-dashed border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        <span>Add filter</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: chip-with-icon -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">chip-with-icon</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px] text-delivered dark:text-dark-primary" style="font-variation-settings:'FILL' 1" aria-hidden="true">check_circle</span>
+        <span>Synced</span>
+      </button>
+      <button type="button" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
+        <span>Sat, 8 Dec</span>
+      </button>
+      <button type="button" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+        <span>Filter</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

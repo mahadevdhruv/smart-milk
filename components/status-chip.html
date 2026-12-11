@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status Chip — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Status chip</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Every status pairs colour with an icon and a text label. The tint is a soft container; the icon and text use the
+      matching strong status colour.
+    </p>
+  </header>
+
+  <!-- COMPONENT: status-chip -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">status-chip</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-delivered-container text-on-delivered-container font-label text-label-sm">
+        <span class="material-symbols-outlined is-filled text-[16px]" aria-hidden="true">check_circle</span>
+        Delivered
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-skipped-container text-on-skipped-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove_circle</span>
+        Skipped
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-paused-container text-on-paused-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pause_circle</span>
+        Paused
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-extra-container text-on-extra-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
+        Extra
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+        Not recorded
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+        Needs attention
+      </span>
+
+    </div>
+  </section>
+
+  <!-- COMPONENT: status-chip-bill -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">status-chip-bill</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+        Draft
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+        Finalised
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-delivered-container text-on-delivered-container font-label text-label-sm">
+        <span class="material-symbols-outlined is-filled text-[16px]" aria-hidden="true">payments</span>
+        Paid
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+        Overdue
+      </span>
+
+    </div>
+  </section>
+
+  <!-- COMPONENT: status-chip-sync -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">status-chip-sync</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined is-filled text-[16px] text-delivered dark:text-dark-primary" aria-hidden="true">check_circle</span>
+        Synced
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>
+        Syncing…
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-skipped-container text-on-skipped-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+        Offline · saved on phone
+      </span>
+
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync_problem</span>
+        Sync failed
+      </span>
+
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Button</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      One filled primary action per screen. Secondary and text buttons for supporting actions; destructive only for
+      irreversible or financial changes, always with confirmation.
+    </p>
+  </header>
+
+  <!-- COMPONENT: button-primary -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">button-primary</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+        Mark rest delivered
+      </button>
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+        Save payment
+      </button>
+      <button type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg opacity-40 cursor-not-allowed">
+        Continue
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: button-secondary -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">button-secondary</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-md border border-light-primary-container dark:border-dark-primary bg-transparent text-light-primary-container dark:text-dark-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        Share preview
+      </button>
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-transparent text-light-on-surface dark:text-dark-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        Cancel
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: button-text -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">button-text</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-sm font-label text-label-lg text-light-primary-container dark:text-dark-primary hover:underline underline-offset-2">
+        View all bills
+      </button>
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        Not now
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: button-destructive -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">button-destructive</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+        Reverse payment
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: button-icon -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">button-icon</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" aria-label="Add customer" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change ease-state-change hover:bg-light-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      </button>
+      <button type="button" aria-label="Search customers" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+      </button>
+      <button type="button" aria-label="Previous day" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: button-with-icon -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">button-with-icon</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+        <span>Share on WhatsApp</span>
+      </button>
+      <button type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-md border border-light-primary-container dark:border-dark-primary bg-transparent text-light-primary-container dark:text-dark-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+        <span>Show QR</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

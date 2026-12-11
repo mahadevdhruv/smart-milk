@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empty State — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Empty state</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      One simple icon, one headline, one sentence, one primary action. No dense illustrations, no blame. Every empty
+      screen should tell the vendor the next useful step.
+    </p>
+  </header>
+
+  <!-- COMPONENT: empty-state -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">empty-state</h2>
+    <div class="demo-stage grid gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg md:grid-cols-3">
+
+      <!-- No customers -->
+      <div class="flex flex-col items-center justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-lg py-2xl text-center">
+        <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">group_add</span>
+        </span>
+        <p class="mt-lg font-headline text-headline-md">No customers yet</p>
+        <p class="mt-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Add your first customer to start recording deliveries.</p>
+        <button type="button" class="mt-lg inline-flex items-center justify-center min-h-[44px] rounded-md bg-light-primary-container dark:bg-dark-primary-container px-lg py-sm font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-primary">
+          Add customer
+        </button>
+      </div>
+
+      <!-- All done -->
+      <div class="flex flex-col items-center justify-center rounded-lg border border-delivered bg-delivered-container px-lg py-2xl text-center">
+        <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-light-surface-container-lowest text-delivered">
+          <span class="material-symbols-outlined is-filled text-[28px]" aria-hidden="true">check_circle</span>
+        </span>
+        <p class="mt-lg font-headline text-headline-md text-on-delivered-container">All deliveries recorded</p>
+        <p class="mt-xs font-body text-body-md text-on-delivered-container/80">Everything for today is done. Enjoy your morning.</p>
+        <button type="button" class="mt-lg inline-flex items-center justify-center min-h-[44px] rounded-md border border-on-delivered-container px-lg py-sm font-label text-label-lg text-on-delivered-container">
+          View summary
+        </button>
+      </div>
+
+      <!-- No bills -->
+      <div class="flex flex-col items-center justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-lg py-2xl text-center">
+        <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">receipt_long</span>
+        </span>
+        <p class="mt-lg font-headline text-headline-md">No bills yet</p>
+        <p class="mt-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Generate bills at the end of the month to share with your customers.</p>
+        <button type="button" class="mt-lg inline-flex items-center justify-center min-h-[44px] rounded-md bg-light-primary-container dark:bg-dark-primary-container px-lg py-sm font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-primary">
+          Generate bills
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

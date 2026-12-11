@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bottom Sheet — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Bottom sheet</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Used for row actions, quantity edits, day detail, sync status and date picking. A drag handle sits at the top; the
+      primary action sits at the bottom, within thumb reach.
+    </p>
+  </header>
+
+  <!-- COMPONENT: action-sheet -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">action-sheet</h2>
+    <div class="demo-stage flex justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg">
+      <div class="w-full max-w-[420px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-lg">
+
+        <div class="mx-auto h-1.5 w-10 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></div>
+
+        <div class="mt-lg flex items-start justify-between gap-sm">
+          <div>
+            <p class="font-headline text-headline-md">Ramesh Patel</p>
+            <p class="mt-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">1.5 L · ₹30 / L · Delivered</p>
+          </div>
+          <button type="button" aria-label="Close" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="mt-md divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <button type="button" class="flex w-full items-center gap-md py-md text-left">
+            <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">edit</span>
+            <span class="flex-1 font-body text-body-md">Edit quantity</span>
+          </button>
+          <button type="button" class="flex w-full items-center gap-md py-md text-left">
+            <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">add_circle</span>
+            <span class="flex-1 font-body text-body-md">Add extra delivery</span>
+          </button>
+          <button type="button" class="flex w-full items-center gap-md py-md text-left">
+            <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">pause_circle</span>
+            <span class="flex-1 font-body text-body-md">Pause deliveries</span>
+          </button>
+          <button type="button" class="flex w-full items-center gap-md py-md text-left">
+            <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">history</span>
+            <span class="flex-1 font-body text-body-md">View history</span>
+          </button>
+        </div>
+
+        <button type="button" class="mt-md inline-flex w-full items-center justify-center min-h-[44px] rounded-md bg-light-primary-container dark:bg-dark-primary-container px-lg py-sm font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-primary">
+          Done
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT: quantity-sheet -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">quantity-sheet</h2>
+    <div class="demo-stage flex justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-lg">
+      <div class="w-full max-w-[420px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-lg">
+
+        <div class="mx-auto h-1.5 w-10 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></div>
+
+        <p class="mt-lg font-headline text-headline-md">Edit quantity</p>
+        <p class="mt-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ramesh Patel · Sat, 8 Dec 2026</p>
+
+        <div class="mt-lg flex items-center justify-center gap-lg">
+          <button type="button" aria-label="Decrease quantity" class="inline-flex h-14 w-14 items-center justify-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">remove</span>
+          </button>
+          <div class="min-w-[96px] text-center">
+            <p class="font-numeric text-numeric-lg tabular-nums">1.50</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">litres</p>
+          </div>
+          <button type="button" aria-label="Increase quantity" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <div class="mt-lg flex flex-wrap justify-center gap-sm">
+          <button type="button" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-md py-xs font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">0.5 L</button>
+          <button type="button" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-md py-xs font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">1 L</button>
+          <button type="button" class="rounded-full border border-light-primary-container dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container px-md py-xs font-label text-label-sm">1.5 L</button>
+          <button type="button" class="rounded-full border border-light-outline-variant dark:border-dark-outline-variant px-md py-xs font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">2 L</button>
+        </div>
+
+        <button type="button" class="mt-lg inline-flex w-full items-center justify-center min-h-[44px] rounded-md bg-light-primary-container dark:bg-dark-primary-container px-lg py-sm font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-primary">
+          Save quantity
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

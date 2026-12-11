@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Action Button — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Floating action button</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      56dp, accent, bottom right, 16dp from the edges and above the tab bar. Present on Customers (add customer) and
+      Today (add extra delivery). Hidden while a sheet is open.
+    </p>
+  </header>
+
+  <!-- COMPONENT: fab -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">fab</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" aria-label="Add extra delivery" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </button>
+      <button type="button" aria-label="Add customer" class="inline-flex h-14 w-14 items-center justify-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary-container dark:text-dark-primary shadow-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person_add</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: fab-extended -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">fab-extended</h2>
+    <div class="demo-stage flex flex-wrap items-center gap-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+      <button type="button" class="inline-flex h-14 items-center gap-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container pl-lg pr-xl font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container shadow-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        <span>Add extra</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: fab-in-context -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">fab · in context</h2>
+    <div class="demo-stage flex justify-center rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="relative h-64 w-full max-w-[360px] overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface">
+        <div class="space-y-sm p-md">
+          <div class="flex items-center justify-between rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md">
+            <span class="font-body text-body-strong">Ramesh Patel</span>
+            <span class="font-numeric text-body-strong tabular-nums">1.5 L</span>
+          </div>
+          <div class="flex items-center justify-between rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md">
+            <span class="font-body text-body-strong">Sunita Shah</span>
+            <span class="font-numeric text-body-strong tabular-nums">1.0 L</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Add extra delivery" class="absolute bottom-md right-md inline-flex h-14 w-14 items-center justify-center rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-lg">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

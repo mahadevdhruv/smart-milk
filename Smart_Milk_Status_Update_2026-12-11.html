@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Milk — Project Status Update (11 Dec 2026)</title>
+<style>
+  :root {
+    --ink:#14282e; --muted:#4b6068; --teal:#0f5c6e; --teal-soft:#e3f0f2;
+    --mist:#f5f9f9; --line:#cfdfe0; --amber:#a35a00; --amber-bg:#fff4e2;
+    --green:#1c6b45; --green-bg:#e6f4ec; --red:#a3322b; --red-bg:#fbeceb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding:0 16px 48px; background:#e9f0f1; color:var(--ink);
+    font-family:"Segoe UI",Roboto,-apple-system,Helvetica,Arial,sans-serif;
+    font-size:15px; line-height:1.55;
+  }
+  .sheet {
+    max-width: 920px; margin: 28px auto; background:#fff; padding: 44px 56px 56px;
+    box-shadow: 0 10px 30px rgba(15,40,46,.12); border-radius: 4px;
+  }
+  h1 {
+    font-size: 30px; line-height:1.2; margin:0 0 6px; color:var(--teal);
+    letter-spacing:-.2px;
+  }
+  h2 {
+    font-size: 20px; margin: 38px 0 10px; padding-top: 14px;
+    border-top: 2px solid var(--teal-soft); color:var(--teal);
+  }
+  h3 { font-size: 16px; margin: 24px 0 8px; color:var(--ink); }
+  p { margin: 9px 0; }
+  em { color: var(--muted); }
+  strong { color: var(--ink); }
+  a { color: var(--teal); }
+  hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--mist); border:1px solid var(--line); border-radius:4px;
+    padding: 1px 5px; font-family: Consolas,"Cascadia Mono",monospace;
+    font-size: 12.5px; color:#0b4653;
+  }
+  pre {
+    background:#0f2b33; color:#e8f2f3; padding:18px 20px; border-radius:6px;
+    overflow-x:auto; font-size:12.5px; line-height:1.45;
+  }
+  pre code { background:none; border:0; padding:0; color:inherit; font-size:12.5px; }
+  table {
+    width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13.5px;
+  }
+  th {
+    background:var(--teal); color:#fff; text-align:left; padding:9px 11px;
+    font-weight:600; vertical-align:bottom;
+  }
+  td { padding:8px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tbody tr:nth-child(even) { background:#f8fbfb; }
+  blockquote {
+    margin:16px 0; padding:12px 16px; background:var(--amber-bg);
+    border-left:4px solid var(--amber); color:#5c3a09;
+  }
+  blockquote p { margin:4px 0; }
+  .meta {
+    margin: 0 0 30px; padding: 16px 20px; background: var(--mist);
+    border-left: 4px solid var(--teal); font-size:14px; color:var(--muted);
+  }
+  .meta strong { color:var(--ink); }
+  .footer {
+    margin-top:44px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--muted);
+  }
+  @media print {
+    body { background:#fff; padding:0; font-size:11.5px; }
+    .sheet { box-shadow:none; margin:0; padding:0 6mm; max-width:none; }
+    h1 { font-size:24px; }
+    h2 { font-size:16px; page-break-after:avoid; }
+    h3 { page-break-after:avoid; }
+    table { font-size:10.5px; page-break-inside:avoid; }
+    pre { font-size:10px; white-space:pre-wrap; }
+    blockquote, tr { page-break-inside:avoid; }
+    a { color:inherit; text-decoration:none; }
+    @page { size:A4; margin:16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="meta">
+  <strong>Smart Milk</strong> &nbsp;·&nbsp; Project status update
+  &nbsp;·&nbsp; <strong>11 December 2026</strong><br>
+  Prepared for: Manager / project sponsor &nbsp;·&nbsp; Attached: Android test build
+  <code>smart-milk.apk</code>
+</div>
+<h1 id="smart-milk-project-status-update">Smart Milk — Project Status Update</h1>
+<ul>
+<li><strong>Date:</strong> 11 December 2026</li>
+<li><strong>Prepared for:</strong> Manager / project sponsor</li>
+<li><strong>Prepared by:</strong> Development team</li>
+<li><strong>Subject:</strong> Delivered features, on-device test results, current API status, and what is required to deploy on a server</li>
+<li><strong>Attached:</strong> <code>mobile/dist/smart-milk.apk</code> (Android test build — install instructions in Section 4)</li>
+</ul>
+<hr />
+<h2 id="1-bottom-line">1. Bottom line</h2>
+<p>The product is <strong>usable and testable today</strong> as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and send a fully formatted bill on WhatsApp in <strong>English, Hindi or Gujarati</strong> — all without a network connection.</p>
+<p>The server side is <strong>built but not production-ready</strong>. The Go API runs, the business logic is implemented and tested, and the Android app can already push and pull changes from it. However, the API currently stores data in memory (it resets on restart), has no login/authentication, and does not yet separate one vendor's data from another. Those three items — <strong>PostgreSQL persistence, authentication, and vendor scoping</strong> — are the gate between "working demo" and "pilot with real customer data".</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Android app (deliverable)</td>
+<td><strong>Done</strong></td>
+<td>Installed and verified on a physical phone</td>
+</tr>
+<tr>
+<td>Browser app (reference MVP)</td>
+<td><strong>Done</strong></td>
+<td>Runs locally; useful for desktop demos</td>
+</tr>
+<tr>
+<td>Daily deliveries, customers, pauses, calendar</td>
+<td><strong>Done</strong></td>
+<td>Offline-first, saved on the device</td>
+</tr>
+<tr>
+<td>Billing, finalisation, adjustments, payments</td>
+<td><strong>Done</strong></td>
+<td>Draft → finalise lock → adjustments</td>
+</tr>
+<tr>
+<td>WhatsApp bill sharing (EN/HI/GU)</td>
+<td><strong>Done</strong></td>
+<td>Opens the correct chat with a full statement</td>
+</tr>
+<tr>
+<td>Local storage and offline outbox</td>
+<td><strong>Done</strong></td>
+<td>SQLite snapshot + queued changes</td>
+</tr>
+<tr>
+<td>Go API — business logic and endpoints</td>
+<td><strong>Partial</strong></td>
+<td>Works, but on an in-memory store</td>
+</tr>
+<tr>
+<td>PostgreSQL persistence</td>
+<td><strong>Partial</strong></td>
+<td>Schema and migrations written; store not wired</td>
+</tr>
+<tr>
+<td>Authentication / vendor scoping</td>
+<td><strong>Pending</strong></td>
+<td>Not started; blocks public hosting</td>
+</tr>
+<tr>
+<td>Production hosting, TLS, backups</td>
+<td><strong>Pending</strong></td>
+<td>Deployment recipe ready; not executed</td>
+</tr>
+<tr>
+<td>Play Store release</td>
+<td><strong>Pending</strong></td>
+<td>Current APK is debug-signed for testing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> use the attached APK for a hands-on review and a small controlled pilot. Approve the backend production work (Section 7) before any real customer data is stored on a server.</p>
+<hr />
+<h2 id="2-what-has-been-delivered">2. What has been delivered</h2>
+<h3 id="21-android-app-the-deliverable-to-review">2.1 Android app (the deliverable to review)</h3>
+<p>Built with Expo / React Native, packaged as an installable APK. Everything is stored locally on the phone, so it works with no internet.</p>
+<p><strong>Daily operations</strong>
+- <strong>Today</strong> screen lists the route with one-tap <strong>Delivered</strong> / <strong>Skip</strong> per customer, a quantity stepper, <strong>+ Extra</strong> litres, and live totals for delivered, skipped and litres.
+- Date navigation (previous/next day) with localized accessibility labels for screen readers.
+- <strong>Customers</strong> directory with cards showing name, mobile, default quantity, rate and outstanding balance.
+- <strong>Add / edit customer</strong> captures English, Hindi and Gujarati names, mobile, address, default litres, per-litre rate, route order and opening balance, with a live <code>EN · हिंदी · ગુજરાતી</code> preview.
+- <strong>Customer detail</strong> shows a monthly calendar where any day can be marked delivered, skipped, paused, corrected or given an extra delivery; rate changes are supported by effective date.</p>
+<p><strong>Money</strong>
+- <strong>Billing</strong> generates or refreshes monthly draft bills from delivery history, with month navigation and totals for quantity, previous dues and amount payable.
+- Bill detail shows total quantity, amount due, previous balance, adjustments, payments received in the period, rounding and final payable amount.
+- <strong>Finalise</strong> locks a bill. Later corrections to a finalised month are posted as adjustments to the next bill rather than silently rewriting history.
+- <strong>Payments</strong> can be recorded for a customer (amount, cash mode, optional reference) and immediately reduce the outstanding balance.
+- <strong>Statement sharing</strong> builds a complete bill message — business name, customer name, period, quantity, all amounts, UPI ID and a UPI payment link — and opens WhatsApp addressed to the customer's number.
+- Statement sharing follows the selected language: the same bill is sent in <strong>English, Hindi or Gujarati</strong>, including the customer's name in that script.</p>
+<p><strong>Language and accessibility</strong>
+- Full interface in <strong>English / हिंदी / ગુજરાતી</strong>, switchable instantly from Settings and from the welcome screen.
+- Customer names are stored per language with English fallback when a translation is not filled in.
+- Status is always shown as <strong>colour + icon + label</strong> (never colour alone), per the design rules.
+- Touch targets are 48dp or larger; interactive icons carry accessibility labels.
+- Welcome screen: first launch waits for the vendor to choose a language; return visits move to Today automatically after ~1.4 seconds.</p>
+<p><strong>Data</strong>
+- <strong>Settings</strong> holds business profile, owner, mobile, UPI ID and language.
+- <strong>Export JSON</strong> produces a complete backup file; <strong>Import / merge</strong> restores it.
+- The sync endpoint is configurable in Settings, and <strong>Sync now</strong> pushes queued changes and pulls remote changes.</p>
+<p><strong>Look and feel</strong>
+- Monsoon Teal &amp; Mist palette applied consistently across light and dark mode.
+- Custom app icon, splash screen and adaptive icon.</p>
+<h3 id="22-browser-app-reference-mvp">2.2 Browser app (reference MVP)</h3>
+<p>A static, offline-first web version of the same product using browser local storage: Today, customers, calendar, pauses, billing, payments, statements with UPI QR, WhatsApp share, EN/HI/GU, light/dark, demo data and JSON/CSV export. It runs at <code>http://localhost:8000</code> and is useful for showing the flow on a laptop, but the <strong>Android app is the deliverable</strong>.</p>
+<blockquote>
+<p>The two apps share the same frozen business rules. The browser version is the validated reference; the Android version is the productised port with a proper local database.</p>
+</blockquote>
+<h3 id="23-business-rules-already-locked-down">2.3 Business rules already locked down</h3>
+<p>These are written once and implemented identically in the browser app, the Android app and the Go API (with unit tests on the Go side):</p>
+<ul>
+<li>A day's status resolves in order: explicit record → active pause → future/today "planned" → past unrecorded day treated as <strong>delivered</strong> at the scheduled quantity.</li>
+<li>Scheduled quantity = weekday override if set, otherwise the customer's default litres.</li>
+<li>Rate for a date = the latest rate card effective on or before that date.</li>
+<li>Bill payable = amount due + previous balance + adjustments − payments in period, then rounding applied last.</li>
+<li>Generating a bill creates or refreshes a <strong>draft</strong> and never overwrites a finalised bill.</li>
+<li>Finalised bills are locked; later changes become adjustments against the next month.</li>
+</ul>
+<blockquote>
+<p><strong>One business decision to confirm:</strong> past days with no record are currently assumed delivered (this matches how most small vendors reconcile at month end). If the pilot should instead treat unmarked days as not delivered, it is a small rules change and can be decided before go-live. See Section 9.</p>
+</blockquote>
+<hr />
+<h2 id="3-on-device-test-evidence">3. On-device test evidence</h2>
+<p>Final verification was performed on a physical phone, not an emulator.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>RMX3844</td>
+</tr>
+<tr>
+<td>Android version</td>
+<td>Android 16</td>
+</tr>
+<tr>
+<td>Test date</td>
+<td>11 December 2026</td>
+</tr>
+<tr>
+<td>Build tested</td>
+<td><code>smart-milk.apk</code>, built 11:26, <code>versionName 0.1.0</code>, <code>versionCode 1</code></td>
+</tr>
+<tr>
+<td>Install method</td>
+<td>Uninstall → fresh install via ADB, to reproduce a true first launch</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First launch shows welcome screen and stays until language is chosen</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Language pills switch the whole welcome screen live (EN / HI / GU)</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>"Get started" enters Today</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Return launch auto-advances to Today (~1.4 s)</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Settings language switch updates tabs, headers, summaries, statuses, months, empty states</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Customer names change script: Asha Patel → आशा पटेल → આશા પટેલ</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Add-customer form shows EN / HI / GU name fields, live preview chips, correct Devanagari/Gujarati placeholders</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Previous/next day and month accessibility labels are localized</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Generate December bills for 3 demo customers</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Bill detail amounts and status chips (colour + icon + label)</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WhatsApp share (Gujarati) opens <code>+91 98250 10000</code> with full Gujarati statement and UPI link</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>WhatsApp share (Hindi) opens the same chat with full Hindi statement</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Switch back to English — UI and names restore</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Force-stop and relaunch — data persists, app returns to Today</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Demo values used:</strong> 3 customers (Asha Patel, Meena Shah, Ravi Joshi), ₹60 per litre, December 2026 bills. Example: Asha Patel, 10.25 L, ₹615.00 payable.</p>
+<hr />
+<h2 id="4-the-apk-being-shared">4. The APK being shared</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><code>mobile/dist/smart-milk.apk</code></td>
+</tr>
+<tr>
+<td>Package</td>
+<td><code>com.smartmilk.app</code></td>
+</tr>
+<tr>
+<td>Version</td>
+<td><code>0.1.0</code> (versionCode 1)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>32,201,809 bytes (~30.7 MiB)</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>DEF169885D714DCC4600287268034B8A32C6F7D1067386440A2B7056C1E428E6</code></td>
+</tr>
+<tr>
+<td>Signing</td>
+<td>Debug key (test only)</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>arm64 (64-bit ARM)</td>
+</tr>
+<tr>
+<td>Minimum Android</td>
+<td>Android 7.0 (API 24) and above</td>
+</tr>
+<tr>
+<td>Internet needed?</td>
+<td>No, for all core flows. Only for future sync.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-how-to-install">4.1 How to install</h3>
+<ol>
+<li>Copy <code>smart-milk.apk</code> to the phone (WhatsApp, email, Drive or USB).</li>
+<li>Open it and allow <strong>"Install unknown apps"</strong> for the app you used to open the file when prompted. This is expected because the build is not yet distributed through the Play Store.</li>
+<li>If Play Protect warns about an unknown developer, choose <strong>Install anyway</strong>. The build is debug-signed, not malware.</li>
+<li>Open <strong>Smart Milk</strong> from the app drawer.</li>
+</ol>
+<blockquote>
+<p>The build is <strong>arm64 only</strong>. It runs on essentially all phones from the last several years. Very old 32-bit devices are not supported by this build.</p>
+</blockquote>
+<h3 id="42-five-minute-review-script">4.2 Five-minute review script</h3>
+<ol>
+<li>On first launch, tap <strong>हिंदी</strong> then <strong>ગુજરાતી</strong> — the whole welcome screen switches. Choose <strong>English</strong> if preferred.</li>
+<li>Tap <strong>Get started</strong>.</li>
+<li>On <strong>Today</strong>, tap <strong>Delivered</strong> for Asha Patel, then <strong>+ Extra</strong> once. Watch the totals update.</li>
+<li>Open <strong>Customers → + Add</strong>, type a name and see the <code>EN · हिंदी · ગુજરાતી</code> preview chips. Close without saving if you prefer.</li>
+<li>Open <strong>Billing</strong>, choose December 2026, tap <strong>Create / Refresh draft</strong>, then open Asha Patel's bill.</li>
+<li>Tap <strong>Send on WhatsApp</strong>. WhatsApp opens the chat with the complete statement. Press send to deliver it, or back out to cancel.</li>
+<li>In <strong>Settings</strong>, switch the language and repeat step 6 — the statement is generated in the new language.</li>
+<li>In <strong>Settings</strong>, tap <strong>Export</strong> to see the JSON backup, and <strong>Sync now</strong> to see the sync status message.</li>
+</ol>
+<p><strong>Demo caveat:</strong> this build ships with demo data. Uninstalling the app removes that data; use <strong>Settings → Export</strong> first if you want to keep anything you enter.</p>
+<hr />
+<h2 id="5-how-it-works-today">5. How it works today</h2>
+<h3 id="51-architecture">5.1 Architecture</h3>
+<pre><code>+--------------------------------------+
+|  ANDROID PHONE  (works offline)      |
+|                                      |
+|   React Native UI  -  EN / HI / GU   |
+|                |                     |
+|         App state (single source)    |
+|                |                     |
+|         SQLite: app_state snapshot   |
+|                 + outbox queue       |
++------------------+-------------------+
+                   |  HTTPS
+                   |  POST /v1/sync/push
+                   |  GET  /v1/sync/pull
+                   v
++--------------------------------------+
+|  Caddy / nginx  -  TLS on 443        |
++------------------+-------------------+
+                   v
++--------------------------------------+
+|  Go API  -  /v1/*                    |
++------------------+-------------------+
+                   v
++--------------------------------------+
+|  PostgreSQL 16                       |
+|  vendors - customers - deliveries    |
+|  bills - payments - adjustments      |
++--------------------------------------+
+</code></pre>
+<p>Today the API box runs with an <strong>in-memory store</strong> instead of PostgreSQL: everything else in the diagram exists.</p>
+<h3 id="52-on-the-phone">5.2 On the phone</h3>
+<ul>
+<li>One reducer/store holds the whole app state. Every action updates state, then saves a JSON snapshot to SQLite (<code>app_state</code>) and appends an entry to the <code>outbox</code> table in the same step.</li>
+<li>The UI reads only from the store, so the app is fast and works with no connection.</li>
+<li>Billing and delivery resolution run on the phone using the frozen rules, so bills can be produced offline.</li>
+<li><strong>Export</strong> writes the same state as a portable JSON file; <strong>Import</strong> merges it back.</li>
+</ul>
+<h3 id="53-sync-as-implemented">5.3 Sync, as implemented</h3>
+<ol>
+<li>Each change is queued in the outbox with an entity type (<code>customer</code>, <code>rate_card</code>, <code>delivery_entry</code>, <code>pause</code>, <code>payment</code>, <code>adjustment</code>, <code>bill</code>), an operation and the full record.</li>
+<li><strong>Sync now</strong> sends the queued changes to <code>POST /v1/sync/push</code>.</li>
+<li>The app then calls <code>GET /v1/sync/pull?cursor=&lt;last&gt;</code> to fetch changes made elsewhere since its last cursor.</li>
+<li>Pulled changes are merged into local state and the new cursor is saved.</li>
+<li>The local outbox is cleared after a successful push.</li>
+</ol>
+<p>The server assigns a monotonically increasing cursor to every accepted change, which is what makes incremental pull possible.</p>
+<p><strong>Current limitations of sync:</strong> pushes are sent in one batch with no size cap; conflicts are resolved last-write-wins by record ID (there is no per-record conflict response or manual merge screen yet); there is no automatic background sync — the vendor taps <strong>Sync now</strong>. These are tracked in Section 7.</p>
+<hr />
+<h2 id="6-how-the-apis-will-work-once-deployed-on-a-server">6. How the APIs will work once deployed on a server</h2>
+<h3 id="61-deployment-shape">6.1 Deployment shape</h3>
+<p>A single small Linux VM is enough for the pilot:</p>
+<pre><code>Internet
+   │  HTTPS (443)
+   ▼
+Caddy or nginx  ── automatic TLS certificate
+   │  reverse proxy to :8080
+   ▼
+Go API (Docker container)
+   │  DATABASE_URL
+   ▼
+PostgreSQL 16 (Docker container, persistent volume)
+</code></pre>
+<ul>
+<li>Docker Compose already exists for the database (<code>api/docker-compose.yml</code>, Postgres 16 with migrations mounted).</li>
+<li>The API reads <code>PORT</code>, <code>DATABASE_URL</code> and <code>DEV_MODE</code> from the environment.</li>
+<li>Caddy provides automatic HTTPS, which Android requires for non-local traffic.</li>
+<li>Backups: nightly <code>pg_dump</code> to object storage, plus a tested restore procedure.</li>
+<li>The API should <strong>not</strong> be exposed directly on port 8080; only the proxy should be public.</li>
+</ul>
+<p><strong>Indicative running cost:</strong> a 2 vCPU / 4 GB VM is typically ₹1,500–3,000 per month, plus a domain at roughly ₹800 per year. Exact pricing depends on the provider and region.</p>
+<h3 id="62-what-happens-on-a-normal-day-after-deployment">6.2 What happens on a normal day after deployment</h3>
+<ol>
+<li>The vendor marks deliveries on the phone. The app writes locally and queues the changes; no waiting on the network.</li>
+<li>When the phone has internet, the vendor taps <strong>Sync now</strong> (later: automatically in the background).</li>
+<li>The app sends the queued changes. The API applies them, writes them to PostgreSQL and records each one in the change log. (Today the same flow runs against the in-memory store.)</li>
+<li>The API returns the count applied. The app clears those outbox entries.</li>
+<li>The app pulls everything changed since its cursor — for example, a bill finalised on another device or a payment entered by an accountant — and merges it.</li>
+<li>Bills can be generated on the phone offline, or generated server-side with <code>POST /v1/bills/generate</code>. Finalisation is enforced on both the phone and the server, so a locked bill cannot be overwritten.</li>
+</ol>
+<p>This is an <strong>offline-first</strong> model, not a live-connection model: the phone is always the primary place work happens, and the server is the shared source of truth that devices reconcile with.</p>
+<h3 id="63-endpoint-catalogue">6.3 Endpoint catalogue</h3>
+<p>All routes are under <code>/v1</code> except the health check. <strong>Important:</strong> the endpoints below are implemented and return real results, but currently read/write the in-memory store, so they reset when the API restarts and they are not yet vendor-scoped.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/healthz</code></td>
+<td>Liveness + whether a real DB is connected</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/export/schema</code></td>
+<td>Reports the export format version</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/customers</code></td>
+<td>List customers</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/customers</code></td>
+<td>Create/upsert a customer</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/customers/{id}</code></td>
+<td>Get one customer</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/v1/customers/{id}</code></td>
+<td>Update/upsert a customer</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/rates</code></td>
+<td>List rate cards</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/rates</code></td>
+<td>Add a rate card</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/deliveries</code></td>
+<td>List deliveries (filter by customer/date)</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deliveries</code></td>
+<td>Record/update a delivery</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/pauses</code></td>
+<td>List pauses</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/pauses</code></td>
+<td>Add a pause</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/payments</code></td>
+<td>List payments (filter by customer)</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments</code></td>
+<td>Record a payment</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/bills</code></td>
+<td>List bills (filter by month/customer)</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/bills/{id}</code></td>
+<td>Get one bill</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/bills/generate</code></td>
+<td>Generate/refresh a draft bill</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/bills/{id}/finalise</code></td>
+<td>Finalise and lock a bill</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/sync/push</code></td>
+<td>Apply a batch of queued device changes</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/sync/pull?cursor=</code></td>
+<td>Fetch changes since a cursor</td>
+<td>Working (dev)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/import</code></td>
+<td>Bulk import an export payload</td>
+<td>Working (dev)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verified locally:</strong> <code>GET /healthz</code> returns <code>{"db":false,"ok":true,"service":"smartmilk-api"}</code>. <code>db:false</code> is deliberate — it tells us the memory store is in use. <code>go test ./...</code> passes (Go 1.22.2).</p>
+<h3 id="64-endpoints-still-to-be-added">6.4 Endpoints still to be added</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What is missing</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auth</td>
+<td><code>POST /v1/auth/otp/request</code>, <code>POST /v1/auth/otp/verify</code>, session/refresh</td>
+<td>No login exists; anyone who can reach the API can read/write</td>
+</tr>
+<tr>
+<td>Vendor</td>
+<td><code>GET/PUT /v1/vendor</code>, device registration</td>
+<td>Profile currently lives only on the phone</td>
+</tr>
+<tr>
+<td>Scoping</td>
+<td>Vendor-ID middleware on every query</td>
+<td>Today all data is global; two vendors would see each other's records</td>
+</tr>
+<tr>
+<td>Adjustments</td>
+<td><code>GET/POST /v1/adjustments</code></td>
+<td>Adjustments can only arrive through sync/import today</td>
+</tr>
+<tr>
+<td>Statements</td>
+<td>Server-rendered PDF statement endpoint</td>
+<td>Statements are currently WhatsApp text + UPI link</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Route sheet, monthly collection, outstanding report</td>
+<td>Needed for day-to-day operations at scale</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>Backup/restore triggers, audit export</td>
+<td>Ops and support</td>
+</tr>
+<tr>
+<td>Hardening</td>
+<td>Rate limiting, request logging, error tracking, CORS allowlist</td>
+<td>Required before public exposure</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-sync-contract-target-behaviour">6.5 Sync contract (target behaviour)</h3>
+<ul>
+<li><strong>Idempotency:</strong> every outbox entry carries a client-generated ID; re-sending the same change must not duplicate it.</li>
+<li><strong>Cursor:</strong> the server returns a cursor with every pull; clients store it and ask only for what is newer.</li>
+<li><strong>Conflicts:</strong> target behaviour is per-record result (<code>applied</code> / <code>conflict</code> with the server record / <code>rejected</code> with a reason), with a simple "keep mine / keep server" prompt on the phone. Today it is last-write-wins.</li>
+<li><strong>Batching:</strong> target is batches of up to 100 changes with retry/backoff; today a single batch is sent.</li>
+<li><strong>Validation:</strong> quantity steps, rate positivity, bill locking and date rules are enforced server-side, not trusted from the client.</li>
+</ul>
+<h3 id="66-security-posture-read-before-hosting">6.6 Security posture — read before hosting</h3>
+<p>The current API has <strong>no authentication</strong>. It is safe only on a development machine, a private LAN, or behind a VPN/IP allowlist. It must not be exposed to the public internet with real data until login and vendor scoping are in place. That is the single most important item in the pending list.</p>
+<p>Production target: mobile OTP login → short-lived access token + refresh token → every request scoped to the authenticated vendor → HTTPS only → secrets in environment/secret manager → audit log on sensitive actions (the <code>audit_logs</code> table already exists in the schema).</p>
+<hr />
+<h2 id="7-what-is-pending">7. What is pending</h2>
+<p>Effort is <strong>indicative for one developer</strong> and excludes review/QA waiting time. It is meant for planning, not as a commitment.</p>
+<h3 id="phase-a-make-the-backend-production-safe-highest-priority">Phase A — Make the backend production-safe (highest priority)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Indicative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>PostgreSQL store</td>
+<td>Implement the <code>Store</code> interface against Postgres (pgx/sqlc), run migrations on deploy, integration tests</td>
+<td>4–5 days</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Auth + OTP</td>
+<td>Request/verify OTP, token issue/refresh, logout, device registration</td>
+<td>4–5 days</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Vendor scoping</td>
+<td>Attach <code>vendor_id</code> to every read/write; reject cross-vendor access; seed vendor on signup</td>
+<td>2–3 days</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Sync hardening</td>
+<td>Batch cap, idempotency keys, per-entry results, conflict prompt, retry/backoff, pull pagination</td>
+<td>4–6 days</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Missing endpoints</td>
+<td>Vendor profile, adjustments list/create, reports, statement PDF</td>
+<td>4–6 days</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Ops</td>
+<td>Structured logs, error tracking, rate limits, CORS allowlist, health/readiness checks</td>
+<td>2–3 days</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Test coverage</td>
+<td>Postgres integration tests, sync round-trip tests, negative/security tests</td>
+<td>3–4 days</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase A total: roughly 5–6 working weeks.</strong> This is the work that turns the demo API into something that can hold real customer data.</p>
+<h3 id="phase-b-pilot-readiness-can-overlap-with-a">Phase B — Pilot readiness (can overlap with A)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Indicative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Hosting</td>
+<td>Provision VM, domain, TLS, Docker Compose, staging + production environments</td>
+<td>2–3 days</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Backups</td>
+<td>Nightly database dump, retention, documented and rehearsed restore</td>
+<td>1–2 days</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>App configuration</td>
+<td>Production API URL as a build setting (not typed by the vendor), environment switching</td>
+<td>1 day</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Background sync</td>
+<td>Automatic sync on connectivity/app foreground, visible queue/error state</td>
+<td>2–3 days</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Crash reporting</td>
+<td>Sentry (or equivalent), basic usage analytics with consent</td>
+<td>1–2 days</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>Release build</td>
+<td>Generate a proper release keystore, signed release APK/AAB, versioning policy</td>
+<td>1–2 days</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>Pilot data</td>
+<td>Decide start-clean vs import from the MVP JSON export; run a migration dry run</td>
+<td>1–2 days</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase B total: roughly 2–3 working weeks.</strong></p>
+<h3 id="phase-c-store-release-and-growth-after-pilot">Phase C — Store release and growth (after pilot)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Detail</th>
+<th>Indicative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Play Store</td>
+<td>Play Console account, listing, screenshots, privacy policy, data-safety form, internal → closed → production tracks</td>
+<td>1–2 weeks incl. review</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Product gaps</td>
+<td>Bulk WhatsApp reminders, route sheet printing, advanced reports, customer read-only portal (Phase 2)</td>
+<td>3–5 weeks</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>iOS</td>
+<td>Build, TestFlight, App Store review</td>
+<td>2–3 weeks</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>WhatsApp Business API</td>
+<td>Optional paid upgrade from click-to-chat to template messages and delivery status</td>
+<td>scoping needed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="not-started-explicitly-out-of-scope-for-now">Not started, explicitly out of scope for now</h3>
+<ul>
+<li>Customer-facing login/app (Phase 2 in the product document).</li>
+<li>Multi-staff roles and permissions.</li>
+<li>Accounting/Tally integration.</li>
+<li>Route optimisation or GPS tracking.</li>
+</ul>
+<hr />
+<h2 id="8-risks-and-limitations-to-be-aware-of">8. Risks and limitations to be aware of</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk / limitation</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>APK is <strong>debug-signed</strong></td>
+<td>Not publishable; some devices warn on install</td>
+<td>Fine for review/pilot; release keystore in Phase B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>API has <strong>no auth and no vendor scoping</strong></td>
+<td>Cannot safely hold real multi-vendor data</td>
+<td>Do A2/A3 before public hosting; keep it private until then</td>
+</tr>
+<tr>
+<td>3</td>
+<td>API data is <strong>in memory</strong></td>
+<td>Restart loses server data</td>
+<td>A1; until then the phone remains the source of truth</td>
+</tr>
+<tr>
+<td>4</td>
+<td>No <strong>automatic background sync</strong></td>
+<td>Vendor must tap Sync now</td>
+<td>B4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Conflicts are <strong>last-write-wins</strong></td>
+<td>A concurrent edit can overwrite another</td>
+<td>A4; low risk with a single vendor device</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Uninstall loses local data</strong></td>
+<td>Demo data and any trial entries disappear</td>
+<td>Settings → Export first; real deployments use server sync + backup</td>
+</tr>
+<tr>
+<td>7</td>
+<td>WhatsApp share is <strong>click-to-chat</strong>, not automated sending</td>
+<td>Vendor taps send in WhatsApp</td>
+<td>By design; no Business API cost. Upgrade optional later</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Past unrecorded days count as <strong>delivered</strong></td>
+<td>Month-end totals assume milk was left</td>
+<td>Matches common practice; confirm or change before pilot (Section 9)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Names need <strong>manual transliteration</strong></td>
+<td>Hindi/Gujarati name may fall back to English if not filled</td>
+<td>Form captures all three; preview shows exactly what will be sent</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Android/arm64 only</strong> in this build</td>
+<td>No iOS, no 32-bit devices</td>
+<td>iOS is Phase C; arm64 covers current phones</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Demo seed data (3 customers, ₹60/L)</td>
+<td>Not the manager's real data</td>
+<td>Add real customers in-app, or wait for import tooling (B7)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-decisions-needed">9. Decisions needed</h2>
+<ol>
+<li><strong>Pilot scope and vendor.</strong> Which real vendor(s), for how long, and what "success" looks like (e.g. 2 weeks, 20 customers, bills sent on WhatsApp with zero manual corrections). <em>Needed before Phase A/B scheduling.</em></li>
+<li><strong>Hosting and ownership.</strong> Approve a single VM + managed domain, or use an existing cloud account. Who owns billing, DNS and access? <em>Recommended: one small VM, Caddy for TLS, nightly backups.</em></li>
+<li><strong>Login method.</strong> Mobile OTP is recommended for vendors. Is an OTP SMS provider account available, or should the pilot use a PIN/password until SMS is procured?</li>
+<li><strong>Release path.</strong> Confirm: review APK now → closed pilot via APK → Play Store internal testing at the end of Phase B. Or publish to Play Store earlier?</li>
+<li><strong>Starting data.</strong> Start the pilot clean, or import the existing browser MVP data? If importing, we need a representative export to test the migration.</li>
+<li><strong>Unmarked past days.</strong> Keep "assume delivered" (current rule), or switch to "assume not delivered"? This materially affects month-end bills.</li>
+<li><strong>Launch target date.</strong> A date lets us sequence Phase A (backend safety) before any real data is entered.</li>
+</ol>
+<hr />
+<h2 id="10-appendix">10. Appendix</h2>
+<h3 id="a-local-run-commands-for-the-technical-reviewer">A. Local run commands (for the technical reviewer)</h3>
+<pre><code class="language-powershell"># Browser MVP
+cd C:\dhruvapps\milk_delivery
+python -m http.server 8000        # open http://localhost:8000
+
+# Go API
+cd C:\dhruvapps\milk_delivery\api
+go test ./...
+$env:DEV_MODE=&quot;1&quot;; $env:PORT=&quot;8080&quot;; go run ./cmd/server
+# health: http://localhost:8080/healthz
+
+# Database (optional, for schema work)
+docker compose up -d              # Postgres 16 + migrations from ./migrations
+
+# Android app
+cd C:\dhruvapps\milk_delivery\mobile
+npx tsc --noEmit
+.\build-android.ps1 -Install
+</code></pre>
+<p>To point a development build at a local API, open <strong>Settings → API base URL</strong> and enter <code>http://&lt;your-PC-LAN-IP&gt;:8080</code>, then tap <strong>Sync now</strong>.</p>
+<h3 id="b-example-api-calls">B. Example API calls</h3>
+<pre><code class="language-bash"># Health
+curl http://localhost:8080/healthz
+
+# Create a customer
+curl -X POST http://localhost:8080/v1/customers \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;id&quot;:&quot;c1&quot;,&quot;vendorId&quot;:&quot;v1&quot;,&quot;name&quot;:&quot;Asha Patel&quot;,&quot;defaultQty&quot;:1,&quot;mobile&quot;:&quot;+919825010000&quot;}'
+
+# Push one queued change
+curl -X POST http://localhost:8080/v1/sync/push \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;changes&quot;:[{&quot;entity&quot;:&quot;customer&quot;,&quot;op&quot;:&quot;upsert&quot;,&quot;payload&quot;:{&quot;id&quot;:&quot;c1&quot;,&quot;name&quot;:&quot;Asha Patel&quot;,&quot;defaultQty&quot;:1}}]}'
+
+# Pull changes after cursor 0
+curl &quot;http://localhost:8080/v1/sync/pull?cursor=0&quot;
+
+# Generate and finalise a bill
+curl -X POST http://localhost:8080/v1/bills/generate \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;customerId&quot;:&quot;c1&quot;,&quot;month&quot;:&quot;2026-12&quot;,&quot;today&quot;:&quot;2026-12-11&quot;}'
+</code></pre>
+<h3 id="c-where-things-live">C. Where things live</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mobile/</code></td>
+<td>Android app (Expo / React Native), SQLite store, i18n, billing rules</td>
+</tr>
+<tr>
+<td><code>mobile/dist/smart-milk.apk</code></td>
+<td>The test build being shared</td>
+</tr>
+<tr>
+<td><code>mobile/dist/README-testing.md</code></td>
+<td>Install and test guide for the APK</td>
+</tr>
+<tr>
+<td><code>api/</code></td>
+<td>Go API, domain rules + tests, memory store, Postgres schema</td>
+</tr>
+<tr>
+<td><code>api/migrations/001_init.sql</code></td>
+<td>Full target schema (vendors, customers, rate cards, pauses, deliveries, bills, payments, adjustments, audit logs, sync outbox)</td>
+</tr>
+<tr>
+<td><code>api/docker-compose.yml</code></td>
+<td>Postgres 16 for local/schema work</td>
+</tr>
+<tr>
+<td><code>api/internal/server/server.go</code></td>
+<td>All implemented <code>/v1</code> routes</td>
+</tr>
+<tr>
+<td><code>api/internal/domain/</code></td>
+<td>Billing/resolution rules with unit tests</td>
+</tr>
+<tr>
+<td><code>app.js</code>, <code>index.html</code>, <code>app.css</code></td>
+<td>Browser MVP</td>
+</tr>
+<tr>
+<td><code>shared/domain.md</code></td>
+<td>Frozen business rules</td>
+</tr>
+<tr>
+<td><code>01_End_to_End_Documentation.md</code></td>
+<td>Full product and technical design</td>
+</tr>
+<tr>
+<td><code>02_UI_UX_Design_Document.md</code></td>
+<td>UI/UX specification</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d-glossary">D. Glossary</h3>
+<ul>
+<li><strong>Outbox</strong> — a queue on the phone of changes not yet sent to the server. Lets the app work offline and sync later.</li>
+<li><strong>Cursor</strong> — a number marking how far a device has read the server's change log; used to fetch only new changes.</li>
+<li><strong>Draft bill</strong> — a bill that can still be regenerated while deliveries are being corrected.</li>
+<li><strong>Finalised bill</strong> — a locked bill; later changes are recorded as adjustments, preserving the original document.</li>
+<li><strong>Offline-first</strong> — the app reads and writes local data first and reconciles with the server when connectivity allows.</li>
+</ul>
+<hr />
+<p><em>Prepared 11 December 2026. The attached APK is a test build for review; it is not the final store release.</em></p>
+<div class="footer">
+  Smart Milk — status update, 11 December 2026. The attached APK is a debug-signed test
+  build for review and pilot use; it is not the final store release.
+  Print this page to PDF with your browser (Ctrl/Cmd + P).
+</div>
+</div>
+</body>
+</html>

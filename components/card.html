@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Card</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Flat white surfaces with a 1px outline sit on the mist canvas. Elevation is reserved for floating elements; cards
+      stay quiet unless they are interactive.
+    </p>
+  </header>
+
+  <!-- COMPONENT: card-elevated -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">card-elevated</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="w-full max-w-[340px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg shadow-sm">
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">This month</p>
+        <p class="mt-xs font-numeric text-numeric-lg tabular-nums">42.50 L</p>
+        <p class="mt-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Delivered to Ramesh Patel</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT: card-action -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">card-action</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <button type="button" class="flex w-full max-w-[340px] items-center gap-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary-container dark:text-dark-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-body text-body-strong">Record payment</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash, UPI or other</span>
+        </span>
+        <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: card-interactive -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">card-interactive</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <button type="button" class="w-full max-w-[340px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg text-left transition-colors duration-state-change ease-state-change hover:border-light-primary-container dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        <span class="flex items-center justify-between gap-sm">
+          <span class="font-body text-body-strong">Ramesh Patel</span>
+          <span class="font-numeric text-body-strong tabular-nums text-light-error dark:text-dark-error">₹425.00</span>
+        </span>
+        <span class="mt-xs block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shop 12, Gate B · 1.5 L · ₹30 / L</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- COMPONENT: card-interactive-2 -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">card-interactive-2</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <button type="button" aria-pressed="true" class="w-full max-w-[340px] rounded-lg border-2 border-light-primary-container dark:border-dark-primary bg-delivered-container p-lg text-left">
+        <span class="flex items-center justify-between gap-sm">
+          <span class="font-body text-body-strong text-on-delivered-container">Ramesh Patel</span>
+          <span class="material-symbols-outlined is-filled text-on-delivered-container" aria-hidden="true">check_circle</span>
+        </span>
+        <span class="mt-xs block font-label text-label-sm text-on-delivered-container">Selected · 1.5 L delivered</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

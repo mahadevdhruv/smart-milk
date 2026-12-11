@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F5C6E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Smart Milk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="sidebar" aria-label="Primary">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="material-symbols-outlined is-filled">local_drink</span>
+        </div>
+        <div>
+          <div class="brand-name">Smart Milk</div>
+          <div class="brand-tag" data-i18n="app.tag">Your milk records, in your pocket</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <button class="nav-item is-active" data-route="today">
+          <span class="material-symbols-outlined nav-ico" aria-hidden="true">local_drink</span>
+          <span class="nav-label" data-i18n="tab.today">Today</span>
+        </button>
+        <button class="nav-item" data-route="customers">
+          <span class="material-symbols-outlined nav-ico" aria-hidden="true">group</span>
+          <span class="nav-label" data-i18n="tab.customers">Customers</span>
+        </button>
+        <button class="nav-item" data-route="billing">
+          <span class="material-symbols-outlined nav-ico" aria-hidden="true">receipt_long</span>
+          <span class="nav-label" data-i18n="tab.billing">Billing</span>
+        </button>
+        <button class="nav-item" data-route="settings">
+          <span class="material-symbols-outlined nav-ico" aria-hidden="true">settings</span>
+          <span class="nav-label" data-i18n="tab.settings">Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sync-pill sync-pill-side" id="syncPillSide" role="button" tabindex="0" aria-label="Sync status">
+          <span class="material-symbols-outlined is-filled sync-ico" aria-hidden="true">check_circle</span>
+          <span class="sync-text">Synced</span>
+        </div>
+        <div class="vendor-mini" id="vendorMini"></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-heading">
+            <p class="eyebrow" id="eyebrow">Daily delivery</p>
+            <h1 class="page-title" id="pageTitle">Today</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="sync-pill" id="syncPill" aria-label="Sync status">
+            <span class="material-symbols-outlined is-filled sync-ico" aria-hidden="true">check_circle</span>
+            <span class="sync-text" id="syncPillText">Synced</span>
+          </button>
+          <button class="icon-btn" id="langBtn" aria-label="Change language" title="Language">
+            <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Theme">
+            <span class="material-symbols-outlined" aria-hidden="true" id="themeIco">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- rendered by app.js -->
+      </main>
+    </div>
+
+    <!-- Mobile bottom nav -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Primary">
+      <button class="bn-item is-active" data-route="today">
+        <span class="material-symbols-outlined bn-ico" aria-hidden="true">local_drink</span>
+        <span class="bn-label" data-i18n="tab.today">Today</span>
+      </button>
+      <button class="bn-item" data-route="customers">
+        <span class="material-symbols-outlined bn-ico" aria-hidden="true">group</span>
+        <span class="bn-label" data-i18n="tab.customers">Customers</span>
+      </button>
+      <button class="bn-item" data-route="billing">
+        <span class="material-symbols-outlined bn-ico" aria-hidden="true">receipt_long</span>
+        <span class="bn-label" data-i18n="tab.billing">Billing</span>
+      </button>
+      <button class="bn-item" data-route="settings">
+        <span class="material-symbols-outlined bn-ico" aria-hidden="true">settings</span>
+        <span class="bn-label" data-i18n="tab.settings">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal / sheet host -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-eyebrow" id="sheetEyebrow"></p>
+          <h2 class="sheet-title" id="sheetTitle"></h2>
+          <p class="sheet-sub" id="sheetSub"></p>
+        </div>
+        <button class="icon-btn" id="sheetClose" aria-label="Close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+      <div class="sheet-foot" id="sheetFoot"></div>
+    </div>
+  </div>
+
+  <!-- Snackbar -->
+  <div class="snackbar-host" id="snackbarHost" aria-live="polite"></div>
+
+  <script src="./app_qrcode_lib.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

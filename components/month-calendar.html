@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Month Calendar — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Month calendar</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      A pure view fed by the domain layer. Seven columns, Sunday first. Each cell shows the day number and a status
+      marker; today gets an accent ring. The month total sits in the header.
+    </p>
+  </header>
+
+  <!-- COMPONENT: month-calendar -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">month-calendar</h2>
+    <div class="demo-stage flex flex-wrap gap-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+      <div class="w-full max-w-[420px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-sm">
+          <button type="button" aria-label="Previous month" class="inline-flex h-10 w-10 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <div class="text-center">
+            <p class="font-headline text-headline-md">December 2026</p>
+            <p class="font-numeric text-numeric-lg tabular-nums">42.50 L</p>
+          </div>
+          <button type="button" aria-label="Next month" class="inline-flex h-10 w-10 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Weekdays -->
+        <div class="mt-lg grid grid-cols-7 gap-xs text-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <!-- Grid -->
+        <div class="mt-xs grid grid-cols-7 gap-xs">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">1</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">2</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-skipped-container text-on-skipped-container">
+            <span class="font-numeric text-label-sm tabular-nums">3</span>
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">4</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">5</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">6</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="font-numeric text-label-sm tabular-nums">7</span>
+            <span class="material-symbols-outlined text-[12px] opacity-40" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-paused-container text-on-paused-container">
+            <span class="font-numeric text-label-sm tabular-nums">8</span>
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container ring-2 ring-light-primary-container dark:ring-dark-primary">
+            <span class="font-numeric text-label-sm tabular-nums">9</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">10</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-extra-container text-on-extra-container">
+            <span class="font-numeric text-label-sm tabular-nums">11</span>
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">12</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">13</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">14</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="font-numeric text-label-sm tabular-nums">15</span>
+            <span class="material-symbols-outlined text-[12px] opacity-40" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">16</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">17</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-skipped-container text-on-skipped-container">
+            <span class="font-numeric text-label-sm tabular-nums">18</span>
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">19</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">20</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-extra-container text-on-extra-container">
+            <span class="font-numeric text-label-sm tabular-nums">21</span>
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">22</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">23</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">24</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-paused-container text-on-paused-container">
+            <span class="font-numeric text-label-sm tabular-nums">25</span>
+            <span class="material-symbols-outlined text-[12px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">26</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">27</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">28</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">29</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">30</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+          <button type="button" class="flex h-12 flex-col items-center justify-center rounded-md bg-delivered-container text-on-delivered-container">
+            <span class="font-numeric text-label-sm tabular-nums">31</span>
+            <span class="material-symbols-outlined is-filled text-[12px]" aria-hidden="true">circle</span>
+          </button>
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-lg flex flex-wrap items-center gap-md border-t border-light-outline-variant dark:border-dark-outline-variant pt-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined is-filled text-[14px] text-delivered dark:text-dark-primary" aria-hidden="true">circle</span>Delivered</span>
+          <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[14px] text-skipped" aria-hidden="true">circle</span>Skipped</span>
+          <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[14px] text-paused" aria-hidden="true">remove</span>Paused</span>
+          <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[14px] text-extra" aria-hidden="true">add</span>Extra</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

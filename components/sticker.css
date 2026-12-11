@@ -1,0 +1,33 @@
+/* Shared chrome for the Smart Milk component sticker sheets.
+ * Tokens, colours, type and spacing come from tailwind.config.js — this file
+ * only covers the Material Symbols icon font and small demo helpers that
+ * Tailwind utilities cannot express.
+ */
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.is-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Tabular figures for every number in the sticker sheets. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Keep the demo stage from collapsing under a fixed-width component. */
+.demo-stage > * {
+  flex-shrink: 0;
+}

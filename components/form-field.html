@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Field — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Form field</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Label above the field, never placeholder-only. Numeric fields use a numeric keypad and a clear button. Helper text
+      sits below; errors replace it in the error colour with an icon.
+    </p>
+  </header>
+
+  <!-- COMPONENT: field -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">field · states</h2>
+    <div class="demo-stage grid gap-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-lg sm:grid-cols-2">
+
+      <!-- Default -->
+      <div>
+        <label for="f-name" class="mb-xs block font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Your name</label>
+        <input id="f-name" type="text" value="Ramesh Patel" class="block w-full min-h-[52px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary-container focus:ring-0 dark:focus:border-dark-primary">
+        <p class="mt-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shown on statements as the vendor name.</p>
+      </div>
+
+      <!-- Placeholder / empty -->
+      <div>
+        <label for="f-business" class="mb-xs block font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Business name <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(optional)</span></label>
+        <input id="f-business" type="text" placeholder="Patel Dairy" class="block w-full min-h-[52px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary-container focus:ring-0 dark:focus:border-dark-primary">
+      </div>
+
+      <!-- Numeric with clear -->
+      <div>
+        <label for="f-rate" class="mb-xs block font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Rate per litre</label>
+        <div class="relative">
+          <span class="pointer-events-none absolute inset-y-0 left-md flex items-center font-numeric text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">₹</span>
+          <input id="f-rate" type="number" inputmode="decimal" value="30.00" class="block w-full min-h-[52px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container pl-2xl pr-12 font-numeric text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:border-light-primary-container focus:ring-0 dark:focus:border-dark-primary">
+          <button type="button" aria-label="Clear rate" class="absolute inset-y-0 right-xs my-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="mt-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Applies from today unless you set another date.</p>
+      </div>
+
+      <!-- Filled / focused -->
+      <div>
+        <label for="f-mobile" class="mb-xs block font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mobile number</label>
+        <div class="flex items-stretch gap-xs">
+          <span class="inline-flex min-h-[52px] items-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-md font-numeric text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">+91</span>
+          <input id="f-mobile" type="tel" inputmode="numeric" value="98765 43210" class="block w-full min-h-[52px] rounded-md border-2 border-light-primary-container dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container px-md font-numeric text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+        </div>
+        <p class="mt-xs font-label text-label-sm text-light-primary-container dark:text-dark-primary">Focused · format looks correct.</p>
+      </div>
+
+      <!-- Error -->
+      <div class="sm:col-span-2">
+        <label for="f-otp" class="mb-xs block font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Enter the code</label>
+        <input id="f-otp" type="text" inputmode="numeric" value="102 94" aria-invalid="true" class="block w-full min-h-[52px] rounded-md border-2 border-light-error bg-light-surface-container-lowest dark:bg-dark-surface-container px-md font-numeric text-body-md tabular-nums tracking-[0.3em] text-light-on-surface dark:text-dark-on-surface focus:ring-0 focus:border-light-error">
+        <p class="mt-xs flex items-center gap-xs font-label text-label-sm text-light-error dark:text-dark-error">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+          That code is not correct. Please try again.
+        </p>
+      </div>
+
+      <!-- Textarea -->
+      <div class="sm:col-span-2">
+        <label for="f-address" class="mb-xs block font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Delivery address</label>
+        <textarea id="f-address" rows="2" class="block w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-md py-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary-container focus:ring-0 dark:focus:border-dark-primary">Shop 12, Gate B, Near Mahalaxmi Temple</textarea>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

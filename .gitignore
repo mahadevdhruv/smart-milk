@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+mobile/node_modules/
+
+# Expo / JS build output
+.expo/
+mobile/.expo/
+web-build/
+/dist/
+/dist-ssr/
+expo-env.d.ts
+
+# Android build output (keep native source, ignore generated output)
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/.cxx/
+mobile/android/local.properties
+mobile/android/app/debug.keystore
+*.apk
+*.aab
+*.keystore
+*.jks
+*.hprof
+
+# API / Go
+api/tmp/
+api/bin/
+*.exe
+*.test
+
+# Logs (including JVM crash dumps)
+*.log
+
+# Local scratch files at repo root and in the mobile folder
+/_*
+/mobile/_*
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+__pycache__/

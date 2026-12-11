@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statement Preview &amp; UPI QR | Smart Milk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'delivered': '#1F7A5C',
+        'on-delivered': '#FFFFFF',
+        'delivered-container': '#DDF2EA',
+        'on-delivered-container': '#124A37',
+        'skipped': '#9A6B1F',
+        'on-skipped': '#FFFFFF',
+        'skipped-container': '#FDF3E1',
+        'on-skipped-container': '#5E4010',
+        'paused': '#5B6C8F',
+        'on-paused': '#FFFFFF',
+        'paused-container': '#EBF0F7',
+        'on-paused-container': '#34425E',
+        'extra': '#7A3FB0',
+        'on-extra': '#FFFFFF',
+        'extra-container': '#F3EBF9',
+        'on-extra-container': '#4C2373',
+        'light-primary': '#004352',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4B626A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CEE7F0',
+        'light-on-secondary-container': '#1D343B',
+        'light-tertiary': '#5C3305',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#78491B',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2F5F7',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F2F5F7',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F8F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FB',
+        'light-surface-container': '#ECEEEF',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E3E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DBE4E8',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#D5DDE1',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#90D0E5',
+        'dark-primary': '#90D0E5',
+        'dark-on-primary': '#003642',
+        'dark-primary-container': '#0F5C6E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B2CAD3',
+        'dark-on-secondary': '#1D343B',
+        'dark-secondary-container': '#364C54',
+        'dark-on-secondary-container': '#DCEEF5',
+        'dark-tertiary': '#FAB981',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#78491B',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CC',
+        'dark-outline': '#899296',
+        'dark-outline-variant': '#363B3E',
+        'dark-inverse-surface': '#E1E3E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#206679',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'numeric': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'body-strong': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-[136px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="px-lg pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <button type="button" aria-label="Back to bill detail" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Statement</h1>
+      </div>
+
+      <button type="button" aria-label="Share statement" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary-container hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">share</span>
+      </button>
+    </header>
+
+    <!-- Customer-Facing Statement Card (Portrait A5 / Mobile Reading) -->
+    <main class="px-lg flex-1">
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-lg">
+
+        <!-- Vendor Header -->
+        <header class="flex items-start justify-between gap-md pb-md border-b border-light-outline-variant">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="body-strong" class="font-body text-body-strong text-light-on-surface">Patel Dairy Farm</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mahesh Patel · 98250 11223</span>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container shrink-0">Nov 2026</span>
+        </header>
+
+        <!-- Customer -->
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Customer</span>
+          <span data-design-text-token="body-strong" class="font-body text-body-strong text-light-on-surface">Ramesh Patel · Shop 12, Gate B</span>
+        </div>
+
+        <!-- Summary -->
+        <div class="flex flex-col gap-sm pt-sm border-t border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Milk delivered</span>
+            <span data-design-text-token="label-lg" class="font-numeric text-label-lg text-light-on-surface tabular-nums">42.50 L</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rate</span>
+            <span data-design-text-token="label-lg" class="font-numeric text-label-lg text-light-on-surface tabular-nums">₹30.00 / L</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Amount for November</span>
+            <span data-design-text-token="label-lg" class="font-numeric text-label-lg text-light-on-surface tabular-nums">₹1,275.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Previous balance</span>
+            <span data-design-text-token="label-lg" class="font-numeric text-label-lg text-light-on-surface tabular-nums">₹150.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Payments received</span>
+            <span data-design-text-token="label-lg" class="font-numeric text-label-lg text-delivered tabular-nums">-₹1,000.00</span>
+          </div>
+        </div>
+
+        <!-- Amount to Pay -->
+        <div class="p-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-baseline justify-between">
+          <span data-design-text-token="body-strong" class="font-body text-body-strong text-light-on-surface">Amount to pay</span>
+          <span data-design-text-token="headline-lg" class="font-numeric text-headline-lg text-light-primary-container tabular-nums">₹425.00</span>
+        </div>
+
+        <!-- UPI QR Block (Always white quiet zone) -->
+        <div class="pt-md border-t border-light-outline-variant flex items-center gap-lg">
+          <div class="p-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant shrink-0">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UPI QR Code">
+              <rect width="88" height="88" fill="#FFFFFF"></rect>
+              <rect x="6" y="6" width="24" height="24" stroke="#191C1D" stroke-width="4"></rect>
+              <rect x="14" y="14" width="8" height="8" fill="#191C1D"></rect>
+              <rect x="58" y="6" width="24" height="24" stroke="#191C1D" stroke-width="4"></rect>
+              <rect x="66" y="14" width="8" height="8" fill="#191C1D"></rect>
+              <rect x="6" y="58" width="24" height="24" stroke="#191C1D" stroke-width="4"></rect>
+              <rect x="14" y="66" width="8" height="8" fill="#191C1D"></rect>
+              <rect x="38" y="8" width="6" height="6" fill="#191C1D"></rect>
+              <rect x="46" y="16" width="6" height="6" fill="#191C1D"></rect>
+              <rect x="38" y="24" width="6" height="12" fill="#191C1D"></rect>
+              <rect x="8" y="38" width="12" height="6" fill="#191C1D"></rect>
+              <rect x="26" y="42" width="12" height="6" fill="#191C1D"></rect>
+              <rect x="44" y="40" width="10" height="10" fill="#191C1D"></rect>
+              <rect x="60" y="38" width="10" height="6" fill="#191C1D"></rect>
+              <rect x="74" y="44" width="8" height="12" fill="#191C1D"></rect>
+              <rect x="38" y="58" width="8" height="8" fill="#191C1D"></rect>
+              <rect x="50" y="62" width="12" height="6" fill="#191C1D"></rect>
+              <rect x="66" y="60" width="6" height="14" fill="#191C1D"></rect>
+              <rect x="76" y="72" width="6" height="10" fill="#191C1D"></rect>
+              <rect x="44" y="74" width="12" height="8" fill="#191C1D"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Scan to pay with any UPI app</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">UPI ID: pateldairy@okicici</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Thank you for your trust.</span>
+          </div>
+        </div>
+
+      </article>
+    </main>
+
+    <!-- Bottom Share Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant p-lg flex flex-col gap-sm">
+      <div class="grid grid-cols-2 gap-md">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-md py-sm rounded-md bg-light-surface-container-lowest border border-light-primary-container text-light-primary-container font-label text-label-md hover:bg-light-secondary-container">
+          <span data-design-text-token="label-md">Save to phone</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+          <span data-design-text-token="label-md">WhatsApp</span>
+        </button>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant text-center">
+        Opens WhatsApp with the statement attached.
+      </p>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

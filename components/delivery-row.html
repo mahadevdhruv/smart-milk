@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Row — Components | Smart Milk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="./tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="./sticker.css">
+<script src="./sticker.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+<main class="mx-auto max-w-[900px] px-lg py-2xl space-y-3xl">
+
+  <header class="space-y-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-lg">
+    <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-primary-container dark:text-dark-primary">Smart Milk · Components</p>
+    <h1 class="font-headline text-headline-lg">Delivery row</h1>
+    <p class="max-w-[60ch] font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      The most-used component in the app. Route number, customer and address on the left; quantity and a three-button
+      status control on the right. Rows never reorder while the vendor is working through the list.
+    </p>
+  </header>
+
+  <!-- COMPONENT: delivery-row -->
+  <section class="space-y-md">
+    <h2 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant dark:text-dark-on-surface-variant">delivery-row · states</h2>
+    <div class="demo-stage space-y-sm rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface p-lg">
+
+      <!-- Not recorded -->
+      <div class="flex items-center gap-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md">
+        <span class="w-5 shrink-0 text-center font-numeric text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">1</span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-body text-body-strong">Ramesh Patel</p>
+          <p class="truncate font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shop 12, Gate B</p>
+        </div>
+        <div class="text-right">
+          <p class="font-numeric text-body-strong tabular-nums">1.5 L</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Not recorded</p>
+        </div>
+        <div class="flex items-center gap-xs" role="group" aria-label="Delivery status for Ramesh Patel">
+          <button type="button" aria-label="Mark Ramesh Patel delivered" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-delivered hover:bg-delivered-container hover:text-on-delivered-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </button>
+          <button type="button" aria-label="Mark Ramesh Patel skipped" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-skipped hover:bg-skipped-container hover:text-on-skipped-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" aria-label="Mark Ramesh Patel paused" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:border-paused hover:bg-paused-container hover:text-on-paused-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Delivered -->
+      <div class="flex items-center gap-md rounded-md border border-delivered bg-delivered-container p-md">
+        <span class="w-5 shrink-0 text-center font-numeric text-label-sm tabular-nums text-on-delivered-container">2</span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-body text-body-strong text-on-delivered-container">Sunita Shah</p>
+          <p class="truncate font-label text-label-sm text-on-delivered-container/80">Flat 4, Neelam Society</p>
+        </div>
+        <div class="text-right">
+          <p class="font-numeric text-body-strong tabular-nums text-on-delivered-container">1.0 L</p>
+          <p class="font-label text-label-sm text-on-delivered-container">Delivered</p>
+        </div>
+        <div class="flex items-center gap-xs" role="group" aria-label="Delivery status for Sunita Shah">
+          <button type="button" aria-label="Mark Sunita Shah delivered" aria-pressed="true" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-delivered bg-delivered text-on-delivered">
+            <span class="material-symbols-outlined is-filled text-[18px]" aria-hidden="true">check_circle</span>
+          </button>
+          <button type="button" aria-label="Mark Sunita Shah skipped" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-delivered/30 bg-transparent text-on-delivered-container/70">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" aria-label="Mark Sunita Shah paused" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-delivered/30 bg-transparent text-on-delivered-container/70">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Skipped -->
+      <div class="flex items-center gap-md rounded-md border border-skipped bg-skipped-container p-md">
+        <span class="w-5 shrink-0 text-center font-numeric text-label-sm tabular-nums text-on-skipped-container">3</span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-body text-body-strong text-on-skipped-container">Kiran Desai</p>
+          <p class="truncate font-label text-label-sm text-on-skipped-container/80">Bungalow 7, River Road</p>
+        </div>
+        <div class="text-right">
+          <p class="font-numeric text-body-strong tabular-nums text-on-skipped-container">0 L</p>
+          <p class="font-label text-label-sm text-on-skipped-container">Skipped</p>
+        </div>
+        <div class="flex items-center gap-xs" role="group" aria-label="Delivery status for Kiran Desai">
+          <button type="button" aria-label="Mark Kiran Desai delivered" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-skipped/30 bg-transparent text-on-skipped-container/70">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </button>
+          <button type="button" aria-label="Mark Kiran Desai skipped" aria-pressed="true" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-skipped bg-skipped text-on-skipped">
+            <span class="material-symbols-outlined is-filled text-[18px]" aria-hidden="true">remove_circle</span>
+          </button>
+          <button type="button" aria-label="Mark Kiran Desai paused" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-skipped/30 bg-transparent text-on-skipped-container/70">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paused -->
+      <div class="flex items-center gap-md rounded-md border border-paused bg-paused-container p-md">
+        <span class="w-5 shrink-0 text-center font-numeric text-label-sm tabular-nums text-on-paused-container">4</span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-body text-body-strong text-on-paused-container">Meena Joshi</p>
+          <p class="truncate font-label text-label-sm text-on-paused-container/80">Paused 10–14 Dec</p>
+        </div>
+        <div class="text-right">
+          <p class="font-numeric text-body-strong tabular-nums text-on-paused-container">0 L</p>
+          <p class="font-label text-label-sm text-on-paused-container">Paused</p>
+        </div>
+        <div class="flex items-center gap-xs" role="group" aria-label="Delivery status for Meena Joshi">
+          <button type="button" aria-label="Mark Meena Joshi delivered" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-paused/30 bg-transparent text-on-paused-container/70">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </button>
+          <button type="button" aria-label="Mark Meena Joshi skipped" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-paused/30 bg-transparent text-on-paused-container/70">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" aria-label="Mark Meena Joshi paused" aria-pressed="true" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-paused bg-paused text-on-paused">
+            <span class="material-symbols-outlined is-filled text-[18px]" aria-hidden="true">pause_circle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Delivered with extra -->
+      <div class="flex items-center gap-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-md">
+        <span class="w-5 shrink-0 text-center font-numeric text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">5</span>
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-body text-body-strong">Arjun Mehta</p>
+          <p class="truncate font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Shop 3, Market Lane</p>
+          <span class="mt-xs inline-flex items-center gap-xs rounded-full bg-extra-container px-sm py-[2px] font-label text-label-sm text-on-extra-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+            +0.5 L extra
+          </span>
+        </div>
+        <div class="text-right">
+          <p class="font-numeric text-body-strong tabular-nums">2.0 L</p>
+          <p class="font-label text-label-sm text-delivered dark:text-dark-primary">Delivered</p>
+        </div>
+        <div class="flex items-center gap-xs" role="group" aria-label="Delivery status for Arjun Mehta">
+          <button type="button" aria-label="Mark Arjun Mehta delivered" aria-pressed="true" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-delivered bg-delivered text-on-delivered">
+            <span class="material-symbols-outlined is-filled text-[18px]" aria-hidden="true">check_circle</span>
+          </button>
+          <button type="button" aria-label="Mark Arjun Mehta skipped" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-skipped-container hover:text-on-skipped-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" aria-label="Mark Arjun Mehta paused" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-paused-container hover:text-on-paused-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
