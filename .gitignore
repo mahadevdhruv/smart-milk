@@ -16,12 +16,13 @@ mobile/android/build/
 mobile/android/app/build/
 mobile/android/.cxx/
 mobile/android/local.properties
-mobile/android/app/debug.keystore
 *.apk
 *.aab
 *.keystore
 *.jks
 *.hprof
+# Standard public debug key, required by android/app/build.gradle
+!mobile/android/app/debug.keystore
 
 # API / Go
 api/tmp/
