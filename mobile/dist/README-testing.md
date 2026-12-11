@@ -18,6 +18,14 @@
 - Customer names have optional Hindi/Gujarati spellings. Add or edit them in the customer form; the preview chips show what each language will display. A dashed chip means it falls back to the English name.
 - Bills and the shared PDF are generated in the selected language.
 
+## Bill formats (choose with a sample)
+The app ships two printable bill designs. Pick one in **Settings → Bill format**; each option shows a sample of the layout before you choose.
+
+- **Modern invoice** – a clean A4 statement with a header, itemised lines, rate/amount columns, a totals panel and the UPI ID.
+- **Traditional ledger** – a Gujarati-style dairy ledger with two side-by-side half-month panels, **તા. / સવાર / સાંજ** (date / morning / evening) columns, per-panel litre totals, paid/balance and a signature line. Regular deliveries appear in the morning column and extras in the evening column.
+
+You can also switch the format directly on an open bill: the **Bill format** card sits just above **Share bill as PDF**. The choice is saved on the phone and used for the next PDF.
+
 ## What to test (offline)
 The app is offline-first: everything is saved on the phone in SQLite, so no network is needed.
 
@@ -29,10 +37,12 @@ The app is offline-first: everything is saved on the phone in SQLite, so no netw
 6. **Generate a bill** for the month, then **Finalise** it.
 7. **After finalising**, edit a delivery in that month – the day keeps its locked value and a localized message appears ("Bill is locked. Adjustment added to next bill."). Generate next month's bill to see the adjustment.
 8. **Share bill as PDF** – on a bill, tap **Share bill as PDF**. The Android share sheet should open with a generated PDF and **no text message**. Check the PDF preview: business name, customer, month, line items, totals and UPI ID.
+   - Then open **Bill format**, switch to **Traditional ledger**, and share again. The PDF should now show the two half-month પાના (panels), તા./સવાર/સાંજ columns, total litres, paid/balance and a signature line.
+   - Switch back to **Modern invoice** and confirm the PDF returns to the itemised statement.
 9. **WhatsApp** – choose WhatsApp in the share sheet, then pick the contact. WhatsApp must open with the PDF attached and no prefilled message. The demo numbers above are safe test targets.
 10. **UPI** – if a UPI ID is set in Settings, "Open UPI payment link" should open a UPI app with the amount pre-filled.
 11. **Settings** – export data to JSON, then import it back; counts and bills must be unchanged.
-12. **Language** – switch between English, Hindi and Gujarati in Settings and confirm names, months, statuses and bill text all follow.
+12. **Language** – switch between English, Hindi and Gujarati in Settings and confirm names, months, statuses, bill text and both bill-format samples follow.
 
 ## Optional: sync with the test API
 Only works while the phone is on the **same Wi-Fi** as the test host.

@@ -4,8 +4,8 @@ import * as FileSystem from 'expo-file-system';
 import { buildBillHtml, billPdfFileName, type BillPdfInput } from './billPdfHtml';
 import { translate } from '../i18n';
 
-export type { BillPdfInput } from './billPdfHtml';
-export { buildBillHtml, billPdfFileName } from './billPdfHtml';
+export type { BillPdfInput, BillFormat } from './billPdfHtml';
+export { buildBillHtml, buildTraditionalBillHtml, billPdfFileName } from './billPdfHtml';
 
 /**
  * Render the bill to a PDF and open the system share sheet.

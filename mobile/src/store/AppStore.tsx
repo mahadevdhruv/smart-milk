@@ -7,12 +7,13 @@ import { colors } from '../theme/tokens';
 import { ensureNameI18n, translate } from '../i18n';
 
 type Status = 'delivered' | 'skipped' | 'paused';
+export type BillFormat = 'modern' | 'traditional';
 type AnyObj = any;
 
 export interface AppState {
   meta: { version: 1; vendorId: string; deviceId: string; timezone: string };
   vendor: { id: string; name: string; businessName: string; mobile: string; address: string; upiId: string; language: 'en' | 'hi' | 'gu'; footer: string };
-  settings: { theme: 'light' | 'dark'; rounding: 'none' | 'nearest_rupee'; showUpiQr: boolean; offlineSimulated: boolean; seenWelcome?: boolean };
+  settings: { theme: 'light' | 'dark'; rounding: 'none' | 'nearest_rupee'; showUpiQr: boolean; offlineSimulated: boolean; seenWelcome?: boolean; billFormat?: BillFormat };
   customers: AnyObj[]; rateCards: AnyObj[]; pauses: AnyObj[]; deliveryEntries: AnyObj[]; bills: AnyObj[]; payments: AnyObj[]; adjustments: AnyObj[]; outbox: AnyObj[];
   lastSyncAt: string | null;
   syncCursor: number;
@@ -25,7 +26,7 @@ export function seedState(): AppState {
   const s: AppState = {
     meta: { version: 1, vendorId, deviceId: uid(), timezone: 'Asia/Kolkata' },
     vendor: { id: vendorId, name: 'Ketan Patel', businessName: 'Patel Dudh Seva', mobile: '+91 9427149323', address: 'Sphere, Gujarat', upiId: 'patel@upi', language: 'en', footer: 'Thank you for your trust.' },
-    settings: { theme: 'light', rounding: 'nearest_rupee', showUpiQr: true, offlineSimulated: false, seenWelcome: false },
+    settings: { theme: 'light', rounding: 'nearest_rupee', showUpiQr: true, offlineSimulated: false, seenWelcome: false, billFormat: 'modern' },
     customers: [], rateCards: [], pauses: [], deliveryEntries: [], bills: [], payments: [], adjustments: [], outbox: [], lastSyncAt: null, syncCursor: 0,
     flash: null,
   };
@@ -54,6 +55,7 @@ type Action =
   | { type: 'generateBills'; month: string; today: string }
   | { type: 'finaliseBill'; billId: string; today: string }
   | { type: 'setLang'; lang: 'en' | 'hi' | 'gu' }
+  | { type: 'setBillFormat'; format: BillFormat }
   | { type: 'markWelcomeSeen' }
   | { type: 'toggleOffline' }
   | { type: 'markSynced'; ids: string[]; at: string; cursor: number }
@@ -84,7 +86,11 @@ const lockedNoChangeMsg = (lang: 'en' | 'hi' | 'gu') => translate(lang, 'msg.loc
 function reducer(state: AppState, action: Action): AppState {
   if (action.type === 'hydrate') {
     // Older saves predate the welcome flag; treat them as already seen.
-    const settings = { ...action.payload.settings, seenWelcome: action.payload.settings?.seenWelcome ?? true };
+    const settings = {
+      ...action.payload.settings,
+      seenWelcome: action.payload.settings?.seenWelcome ?? true,
+      billFormat: action.payload.settings?.billFormat === 'traditional' ? 'traditional' as const : 'modern' as const,
+    };
     return { ...action.payload, settings };
   }
   const s: AppState = JSON.parse(JSON.stringify(state)); // simple immutable update for scaffold
@@ -183,6 +189,7 @@ function reducer(state: AppState, action: Action): AppState {
     }
     case 'clearFlash': s.flash = null; return s;
     case 'setLang': s.vendor.language = action.lang; return s;
+    case 'setBillFormat': s.settings.billFormat = action.format; return s;
     case 'markWelcomeSeen': s.settings.seenWelcome = true; return s;
     case 'toggleOffline': s.settings.offlineSimulated = !s.settings.offlineSimulated; return s;
     case 'markSynced': {

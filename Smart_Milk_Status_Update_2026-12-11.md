@@ -10,7 +10,7 @@
 
 ## 1. Bottom line
 
-The product is **usable and testable today** as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and share a fully formatted PDF bill on WhatsApp in **English, Hindi or Gujarati** - all without a network connection.
+The product is **usable and testable today** as an Android app and as a browser app. A vendor can add customers, mark daily deliveries, handle pauses and corrections, generate and finalise monthly bills, collect payments, and share a fully formatted PDF bill on WhatsApp in **English, Hindi or Gujarati** - all without a network connection. Two printable bill designs ship in the Android app: a **modern invoice** and a **traditional Gujarati dairy ledger** with morning/evening columns, selectable from Settings with a sample preview of each.
 
 The server side is **built but not production-ready**. The Go API runs, the business logic is implemented and tested, and the Android app can already push and pull changes from it. However, the API currently stores data in memory (it resets on restart), has no login/authentication, and does not yet separate one vendor's data from another. Those three items — **PostgreSQL persistence, authentication, and vendor scoping** — are the gate between "working demo" and "pilot with real customer data".
 
@@ -20,7 +20,7 @@ The server side is **built but not production-ready**. The Go API runs, the busi
 | Browser app (reference MVP) | **Done** | Runs locally; useful for desktop demos |
 | Daily deliveries, customers, pauses, calendar | **Done** | Offline-first, saved on the device |
 | Billing, finalisation, adjustments, payments | **Done** | Draft → finalise lock → adjustments |
-| PDF bill sharing (EN/HI/GU) | **Done** | Shares a PDF via the Android share sheet; WhatsApp, email or Drive |
+| PDF bill sharing (EN/HI/GU) | **Done** | Two formats — modern invoice or traditional Gujarati ledger — shared via the Android share sheet |
 | Local storage and offline outbox | **Done** | SQLite snapshot + queued changes |
 | Go API — business logic and endpoints | **Partial** | Works, but on an in-memory store |
 | PostgreSQL persistence | **Partial** | Schema and migrations written; store not wired |
@@ -51,7 +51,10 @@ Built with Expo / React Native, packaged as an installable APK. Everything is st
 - **Finalise** locks a bill. Later corrections to a finalised month are posted as adjustments to the next bill rather than silently rewriting history.
 - **Payments** can be recorded for a customer (amount, cash mode, optional reference) and immediately reduce the outstanding balance.
 - **Bill sharing** renders a complete PDF statement — business name, customer name, period, every delivery line, all amounts, UPI ID and a UPI payment link — and opens the Android share sheet so the vendor can send it through WhatsApp, email or Drive.
-- Bill sharing follows the selected language: the same PDF is generated in **English, Hindi or Gujarati**, including the customer's name in that script. The PDF is shared as a file with no text message.
+- **Two bill formats, chosen with a sample.** Settings → **Bill format** shows a live sample of each design and saves the choice:
+  - **Modern invoice** — clean A4 statement with an itemised table, totals panel and UPI block.
+  - **Traditional ledger** — Gujarati-style two-panel dairy ledger (days 1–15 and 16–end) with **તા. / સવાર / સાંજ** columns, per-panel litre totals, amount paid, balance and a signature line. Regular deliveries map to the morning column; extras map to the evening column. The format can also be switched on the bill screen, just above **Share bill as PDF**.
+- Bill sharing follows the selected language: the same PDF is generated in **English, Hindi or Gujarati**, including the customer's name in that script. Both bill formats use the selected language. The PDF is shared as a file with no text message.
 
 **Language and accessibility**
 - Full interface in **English / हिंदी / ગુજરાતી**, switchable instantly from Settings and from the welcome screen.
@@ -99,7 +102,7 @@ Final verification was performed on a physical phone, not an emulator.
 | Device | RMX3844 |
 | Android version | Android 16 |
 | Test date | 11 December 2026 |
-| Build tested | `smart-milk.apk`, built 14:49, `versionName 0.1.0`, `versionCode 1` |
+| Build tested | `smart-milk.apk`, built 16:09, `versionName 0.1.0`, `versionCode 1` |
 | Install method | Uninstall → fresh install via ADB, to reproduce a true first launch |
 
 | Test | Result |
@@ -115,6 +118,9 @@ Final verification was performed on a physical phone, not an emulator.
 | Generate December bills for 3 demo customers | Pass |
 | Bill detail amounts and status chips (colour + icon + label) | Pass |
 | PDF layout (EN/HI/GU) renders business, customer, delivery lines, totals and UPI block | Pass |
+| Traditional ledger template renders two half-month panels with તા./સવાર/સાંજ, totals, paid/balance and signature | Pass (generated HTML, EN/HI/GU) |
+| Settings shows sample previews and persists the chosen bill format | Built; on-device re-check pending |
+| Share PDF uses the selected format | Built; on-device re-check pending |
 | PDF share opens the Android share sheet with a PDF file and no text body | Pass |
 | Sharing to WhatsApp delivers a 2-page PDF document with no message text | Pass |
 | Today card: Delivered / Skip sit in their own full-width row with no overlap | Pass (EN/HI/GU) |
@@ -133,8 +139,8 @@ Final verification was performed on a physical phone, not an emulator.
 | File | `mobile/dist/smart-milk.apk` |
 | Package | `com.smartmilk.app` |
 | Version | `0.1.0` (versionCode 1) |
-| Size | 32,230,793 bytes (~30.7 MiB) |
-| SHA-256 | `C0AE698BBF99E8D8B9D9297BB9057AD2A50EAA36799DD9933818F84B1EC0CF04` |
+| Size | 32,237,169 bytes (~30.7 MiB) |
+| SHA-256 | `5F44C1EFEB92998DDF9F74EC629F75FD0478329A37F1A19007FD2BDCD91AD0C1` |
 | Signing | Debug key (test only) |
 | Architecture | arm64 (64-bit ARM) |
 | Minimum Android | Android 7.0 (API 24) and above |
@@ -157,8 +163,9 @@ Final verification was performed on a physical phone, not an emulator.
 4. Open **Customers → + Add**, type a name and see the `EN · हिंदी · ગુજરાતી` preview chips. Close without saving if you prefer.
 5. Open **Billing**, choose December 2026, tap **Create / Refresh draft**, then open Asha Patel's bill.
 6. Tap **Share bill as PDF**. The Android share sheet opens with the PDF; pick WhatsApp, choose a demo contact, and confirm the PDF arrives with no prefilled message.
-7. In **Settings**, switch the language, open the bill again and share it — the PDF is generated in the new language, including the customer's name in that script.
-8. In **Settings**, tap **Export** to see the JSON backup, and **Sync now** to see the sync status message.
+7. Open **Bill format** on the bill (or **Settings → Bill format**), switch to **Traditional ledger**, and share again. The PDF should show the two half-month panels with **તા. / સવાર / સાંજ**, total litres, paid, balance and a signature line. Switch back to **Modern invoice** to compare.
+8. In **Settings**, switch the language, open the bill again and share it — the PDF is generated in the new language, including the customer's name in that script, in both formats.
+9. In **Settings**, tap **Export** to see the JSON backup, and **Sync now** to see the sync status message.
 
 **Demo caveat:** this build ships with demo data. Uninstalling the app removes that data; use **Settings → Export** first if you want to keep anything you enter.
 

@@ -22,6 +22,7 @@ export default function BillDetailScreen() {
   const bill = state.bills.find((b: any) => b.id === id);
   const customer = state.customers.find((x: any) => x.id === bill?.customerId);
   const vendor = state.vendor;
+  const billFormat = state.settings.billFormat ?? 'modern';
 
   const lines = useMemo(() => (bill?.lines || []).slice().sort((a: any, b: any) => a.date.localeCompare(b.date)), [bill]);
 
@@ -43,7 +44,7 @@ export default function BillDetailScreen() {
     setPdfMsg('');
     setPdfBusy(true);
     try {
-      await shareBillPdf({ bill, customer, vendor, lang });
+      await shareBillPdf({ bill, customer, vendor, lang, format: billFormat });
     } catch (err: any) {
       setPdfMsg(err?.message === 'sharing-unavailable' ? tr('msg.pdfUnavailable') : tr('msg.pdfError'));
     } finally {
@@ -87,6 +88,32 @@ export default function BillDetailScreen() {
             <Text style={{ color: c.delivered, fontWeight: '700' }}>{tr('bd.locked')}</Text>
           </View>
         )}
+      </View>
+
+      <View style={[styles.card, { backgroundColor: c.surfaceLowest, borderColor: c.outlineVariant, gap: 10 }]}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+          <Text style={{ color: c.onBackground, fontWeight: '700', fontSize: 15 }}>{tr('bd.format')}</Text>
+          <Text style={{ color: c.outline, fontSize: 12, fontWeight: '600' }}>{billFormat === 'traditional' ? tr('fmt.traditional') : tr('fmt.modern')}</Text>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {(['modern', 'traditional'] as const).map((f) => {
+            const active = billFormat === f;
+            return (
+              <Pressable
+                key={f}
+                onPress={() => dispatch({ type: 'setBillFormat', format: f })}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={f === 'traditional' ? tr('fmt.traditional') : tr('fmt.modern')}
+                style={[styles.pill, { flex: 1, backgroundColor: active ? c.primaryContainer : c.surfaceContainer }]}
+              >
+                <Text style={{ color: active ? c.onPrimaryContainer : c.onBackground, fontWeight: '700', fontSize: 13 }}>
+                  {f === 'traditional' ? tr('fmt.traditional') : tr('fmt.modern')}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
 
       <Pressable
@@ -137,5 +164,6 @@ const styles = StyleSheet.create({
   card: { padding: 16, borderRadius: 18, borderWidth: 1 },
   metrics: { flexDirection: 'row', gap: 8, marginTop: 14, padding: 12, borderRadius: 14 },
   primaryBtn: { minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  pill: { minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, borderTopWidth: 1 },
 });

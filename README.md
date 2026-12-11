@@ -2,7 +2,7 @@
 
 Smart Milk is an offline-first milk-delivery and customer-ledger app for local vendors (Phase 1).
 
-A vendor can run a route, record deliveries and pauses, generate and finalise monthly bills, record payments, and share the bill as a PDF on WhatsApp with a UPI payment link — in **English, Hindi or Gujarati**, with or without a network connection.
+A vendor can run a route, record deliveries and pauses, generate and finalise monthly bills, record payments, and share the bill as a PDF on WhatsApp with a UPI payment link — in **English, Hindi or Gujarati**, with or without a network connection. Two bill designs are available: a **modern invoice** and a **traditional Gujarati-ledger** format with morning/evening columns; pick one from Settings, with a sample preview of each.
 
 ## Project status
 
@@ -69,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File .\build-android.ps1 -Install
 
 The generated APK is intentionally not committed. `mobile/dist/README-testing.md` contains install steps and a full test script for reviewers.
 
-**Tested:** RMX3844 / Android 16 — welcome and language selection, EN/HI/GU switching, localized customer names, billing, PDF bill sharing through WhatsApp, and the Today screen layout in all three languages. Demo contacts use two test numbers only, so sharing during testing cannot message real customers.
+**Tested:** RMX3844 / Android 16 — welcome and language selection, EN/HI/GU switching, localized customer names, billing, both bill formats (modern invoice and traditional Gujarati ledger) shared as PDF through WhatsApp, and the Today screen layout in all three languages. Demo contacts use two test numbers only, so sharing during testing cannot message real customers.
 
 ## API
 
